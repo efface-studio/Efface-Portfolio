@@ -66,6 +66,19 @@ export default function Controls({ lang }: { lang: Lang }) {
   const t = ui[lang];
   const langQuery = lang === "en" ? "?lang=en" : "";
 
+  function printDocument() {
+    if (pathname === "/") {
+      const previousTitle = document.title;
+      const today = new Date();
+      const month = String(today.getMonth() + 1).padStart(2, "0");
+      const day = String(today.getDate()).padStart(2, "0");
+      const name = lang === "ko" ? "서지완-이력서" : "Jiwan-Seo-Resume";
+      document.title = `${name} (${today.getFullYear()}-${month}-${day}).pdf`;
+      window.addEventListener("afterprint", () => { document.title = previousTitle; }, { once: true });
+    }
+    window.print();
+  }
+
   // Hide the bar while a lightbox is open — the lightboxes mark this by
   // adding a `lightbox-open` class to <html>.
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -136,7 +149,7 @@ export default function Controls({ lang }: { lang: Lang }) {
         ) : hasPdf ? (
           <button
             type="button"
-            onClick={() => window.print()}
+            onClick={printDocument}
             title={t.printHint}
             aria-label={t.pdf}
             className={actionClass}
