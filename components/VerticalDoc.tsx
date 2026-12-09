@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Project, TroubleCase, FeatureGroup } from "@/lib/portfolio";
 import { getContent, type Content, type Lang } from "@/lib/content";
-import { profilePhoto } from "@/lib/assets";
+import { DocPage, Entry, ProfileHeader, SectionHead, ProfileSections } from "./document-parts";
 import { CodeBlock } from "@/components/CodeBlock";
 import { linkifyDesc, linkifyRefs, highlightMetrics } from "@/components/refs";
 import ImageZoom from "@/components/ImageZoom";
@@ -11,40 +11,6 @@ import type { ReactNode } from "react";
 const TOTAL = 7;
 
 /* ----------------------------- shells ----------------------------- */
-
-function DocPage({
-  n,
-  c,
-  children,
-}: {
-  n: number;
-  c: Content;
-  children: ReactNode;
-}) {
-  return (
-    <div className="doc-page page-doc flex flex-col text-fg">
-      <div className="flex min-h-0 flex-1 flex-col">{children}</div>
-      <div className="mt-6 flex items-center justify-between border-t border-line pt-2.5 text-[8.5px] tracking-wide text-dim">
-        <span>{c.profile.footer}</span>
-        <span>
-          {String(n).padStart(2, "0")} &nbsp;/&nbsp; {String(TOTAL).padStart(2, "0")}
-        </span>
-      </div>
-    </div>
-  );
-}
-
-/** Section header — title left, English label right, hairline under. */
-function SectionHead({ title, label }: { title: string; label: string }) {
-  return (
-    <div className="mb-2.5 flex items-baseline justify-between border-b border-fg/20 pb-2">
-      <h2 className="text-[15px] font-bold tracking-tight">{title}</h2>
-      <span className="text-[8.5px] font-bold uppercase tracking-[0.2em] text-dim">
-        {label}
-      </span>
-    </div>
-  );
-}
 
 function Tag({ children }: { children: ReactNode }) {
   return (
@@ -60,18 +26,6 @@ function TagRow({ items }: { items: string[] }) {
       {items.map((t) => (
         <Tag key={t}>{t}</Tag>
       ))}
-    </div>
-  );
-}
-
-/** Meta-left / content-right entry row (Brittany Chiang pattern). */
-function Entry({ meta, children }: { meta: string; children: ReactNode }) {
-  return (
-    <div className="grid grid-cols-[26mm_1fr] gap-5">
-      <span className="pt-[3px] text-[8.5px] font-semibold uppercase tracking-wide text-dim">
-        {meta}
-      </span>
-      <div>{children}</div>
     </div>
   );
 }
@@ -224,151 +178,17 @@ function TroubleCaseBlock({ tc, c }: { tc: TroubleCase; c: Content }) {
 /* ----------------------------- pages ----------------------------- */
 
 function CoverPage({ c }: { c: Content }) {
-  const { profile, career, skillGroups, awards, ui } = c;
-  const photo = profilePhoto();
+  const { profile } = c;
   return (
-    <DocPage n={1} c={c}>
-      <header>
-        <div className="text-[8.5px] font-bold uppercase tracking-[0.22em] text-dim">
-          <span>Portfolio</span>
-        </div>
+    <DocPage n={1} total={TOTAL} c={c}>
+      <ProfileHeader
+        c={c}
+        label="Portfolio"
+        headline={profile.headline}
+        summary={profile.summary}
+      />
 
-        <div className="mt-5 flex items-start justify-between gap-8">
-          <div className="min-w-0 flex-1">
-            <div className="flex items-baseline gap-3">
-              <h1 className="text-[36px] font-extrabold leading-[1] tracking-[-0.04em]">
-                {profile.name}
-              </h1>
-              <span className="text-[13px] font-bold uppercase tracking-[0.18em] text-dim">
-                {profile.nameEn}
-              </span>
-            </div>
-            <div className="mt-2.5 flex items-baseline gap-2.5">
-              <p className="text-[15px] font-bold text-accent">
-                {profile.role}
-              </p>
-              <span className="text-[10px] text-dim">·</span>
-              <span className="text-[10px] text-dim">{profile.birth}</span>
-            </div>
-            <p className="mt-3 max-w-[110mm] text-[20px] font-extrabold leading-[1.4] tracking-[-0.015em]">
-              {profile.headline}
-            </p>
-            <p className="mt-2 max-w-[116mm] text-[11px] leading-[1.6] text-muted">
-              {profile.summary}
-            </p>
-          </div>
-          {photo ? (
-            <img
-              src={photo}
-              alt={profile.name}
-              className="-mt-4 h-[52mm] w-[40mm] shrink-0 rounded-lg object-cover"
-            />
-          ) : (
-            <div className="-mt-4 flex h-[52mm] w-[40mm] shrink-0 items-center justify-center rounded-lg bg-fg">
-              <span className="text-[40px] font-extrabold text-bg">
-                {profile.name.charAt(0)}
-              </span>
-            </div>
-          )}
-        </div>
-
-        <div className="mt-3 grid grid-cols-3 gap-x-6 gap-y-1 border-t border-fg/20 pt-2">
-          {[
-            [ui.contactEmail, profile.contact.email, `mailto:${profile.contact.email}`],
-            [
-              ui.contactPhone,
-              profile.contact.phone,
-              `tel:${profile.contact.phone.replace(/[^\d+]/g, "")}`,
-            ],
-            ["GitHub", profile.contact.github, profile.contact.githubUrl],
-            ["LinkedIn", profile.contact.linkedin, profile.contact.linkedinUrl],
-            [ui.contactAppStore, ui.viewAppStore, profile.contact.appStore],
-          ].map(([k, v, href]) => (
-            <span key={k} className="flex items-baseline gap-2">
-              <span className="w-[13mm] shrink-0 text-[9px] font-bold uppercase tracking-wide text-dim">
-                {k}
-              </span>
-              {href ? (
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={`text-[12.5px] font-semibold ${
-                    href === profile.contact.appStore
-                      ? "text-accent"
-                      : "text-fg"
-                  }`}
-                >
-                  {v}
-                </a>
-              ) : (
-                <span className="text-[12.5px] font-semibold">{v}</span>
-              )}
-            </span>
-          ))}
-        </div>
-      </header>
-
-      <section className="mt-4">
-        <SectionHead title={ui.careerTitle} label="Career" />
-        <div className="space-y-2">
-          {career.map((ci) => (
-            <Entry key={ci.company} meta={ci.period}>
-              <h3 className="text-[12.5px] font-bold">
-                {ci.company}
-                {ci.badge ? (
-                  <span className="ml-2 rounded-full bg-accent-soft px-2 py-[2px] text-[8px] font-bold text-accent">
-                    {ci.badge}
-                  </span>
-                ) : null}
-              </h3>
-              <p className="mt-0.5 text-[10.5px] text-muted">{ci.role}</p>
-            </Entry>
-          ))}
-        </div>
-      </section>
-
-      <section className="mt-4">
-        <SectionHead title={ui.stackTitle} label="Stack" />
-        <div className="space-y-2">
-          {skillGroups.map((g) => (
-            <Entry key={g.label} meta={g.label}>
-              <p className="text-[10.5px] leading-[1.7]">
-                {g.items.map((it, i) => (
-                  <span key={it}>
-                    {i > 0 && <span className="text-dim"> · </span>}
-                    <span className="text-fg">{it}</span>
-                  </span>
-                ))}
-              </p>
-            </Entry>
-          ))}
-        </div>
-      </section>
-
-      <section className="mt-4">
-        <SectionHead title={ui.awardsTitle} label="Awards" />
-        <div className="space-y-1.5">
-          {awards.map((a) => (
-            <Entry key={a.title} meta={a.date}>
-              <h4 className="text-[12px] font-bold">
-                {a.title}
-                <span className="ml-2 text-[9px] font-bold text-accent">
-                  {a.rank}
-                </span>
-              </h4>
-              <p className="mt-0.5 text-[10px] leading-[1.6] text-muted">
-                {a.project ? (
-                  <span className="font-semibold text-fg">
-                    {a.project}{" — "}
-                  </span>
-                ) : null}
-                {a.desc}
-              </p>
-            </Entry>
-          ))}
-        </div>
-      </section>
+      <ProfileSections c={c} />
     </DocPage>
   );
 }
@@ -378,7 +198,7 @@ function GomsOverviewPage({ c }: { c: Content }) {
   const { ui } = c;
   const goms = c.featuredProjects[0];
   return (
-    <DocPage n={5} c={c}>
+    <DocPage n={5} total={TOTAL} c={c}>
       <div className="grid grid-cols-[1fr_82mm] gap-7">
         <div>
           <ProjectHead project={goms} kind="Project — iOS App" />
@@ -495,7 +315,7 @@ function GomsOverviewPage({ c }: { c: Content }) {
 function GomsTroublePage({ c }: { c: Content }) {
   const { gomsCases, ui } = c;
   return (
-    <DocPage n={6} c={c}>
+    <DocPage n={6} total={TOTAL} c={c}>
       <p className="text-[8.5px] font-bold uppercase tracking-[0.22em] text-accent">
         GOMS — Engineering Deep-Dive
       </p>
@@ -526,7 +346,7 @@ function HiNestOverviewPage({ c }: { c: Content }) {
   const { hinestFeatures, ui } = c;
   const hinest = c.featuredProjects[1];
   return (
-    <DocPage n={2} c={c}>
+    <DocPage n={2} total={TOTAL} c={c}>
       <div className="grid grid-cols-[1fr_82mm] gap-7">
         <div>
           <ProjectHead
@@ -616,7 +436,7 @@ function HiNestOverviewPage({ c }: { c: Content }) {
 function HiNestTroublePageA({ c }: { c: Content }) {
   const { hinestCases, ui } = c;
   return (
-    <DocPage n={3} c={c}>
+    <DocPage n={3} total={TOTAL} c={c}>
       <p className="text-[8.5px] font-bold uppercase tracking-[0.22em] text-accent">
         HiNest — Engineering Deep-Dive
       </p>
@@ -641,7 +461,7 @@ function HiNestTroublePageA({ c }: { c: Content }) {
 function HiNestTroublePageB({ c }: { c: Content }) {
   const { hinestCases, ui } = c;
   return (
-    <DocPage n={4} c={c}>
+    <DocPage n={4} total={TOTAL} c={c}>
       <p className="text-[8.5px] font-bold uppercase tracking-[0.22em] text-accent">
         HiNest — Engineering Deep-Dive
       </p>
@@ -668,7 +488,7 @@ function AboutVenturePage({ c, lang }: { c: Content; lang: Lang }) {
   // English runs much longer here, so keep it compact; Korean has room to breathe.
   const body = lang === "en" ? "text-[8.5px]" : "text-[9.5px]";
   return (
-    <DocPage n={7} c={c}>
+    <DocPage n={7} total={TOTAL} c={c}>
       <section>
         <SectionHead title={ui.aboutTitle} label="About" />
         <div className="space-y-2">

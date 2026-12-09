@@ -19,7 +19,7 @@ const copy: Record<
     p1: "이력서는 보통 문서 도구나 템플릿으로 만듭니다. 하지만 iOS·프론트엔드 개발자의 이력서라면, 그 자체가 개발의 결과물이어야 한다고 생각했습니다.",
     p2: "그래서 이 페이지를 직접 설계하고 구현했습니다.",
     built: [
-      "하나의 데이터로 세로(문서)·가로(덱) 두 레이아웃을 렌더링",
+      "한국어와 영어로 이력서를 읽고 내려받을 수 있도록 구성",
       "print CSS로 화면 그대로 A4 PDF가 출력되도록 페이지를 고정",
       "비공개 열람을 위한 비밀번호 게이트를 서버에서 검증",
     ],
@@ -31,7 +31,7 @@ const copy: Record<
     p1: "A résumé is usually made with a document tool or a template. But for an iOS and frontend developer, I felt the résumé itself should be a product of development.",
     p2: "So I designed and built this page myself.",
     built: [
-      "Renders two layouts — a vertical document and a horizontal deck — from a single dataset",
+      "Supports reading and printing the résumé in Korean and English",
       "Pins each page with print CSS so the A4 PDF prints exactly as shown",
       "Verifies a password gate on the server for private viewing",
     ],
@@ -39,7 +39,7 @@ const copy: Record<
   },
 };
 
-export default function SiteAside({ lang }: { lang: Lang }) {
+export default function SiteAside({ lang, intro }: { lang: Lang; intro?: string }) {
   const t = copy[lang];
 
   return (
@@ -51,7 +51,7 @@ export default function SiteAside({ lang }: { lang: Lang }) {
         {t.heading}
       </h2>
 
-      <p className="mt-4 text-[11.5px] leading-[1.85] text-muted">{t.p1}</p>
+      <p className="mt-4 text-[11.5px] leading-[1.85] text-muted">{intro ?? t.p1}</p>
       <p className="mt-2.5 text-[11.5px] leading-[1.85] text-muted">{t.p2}</p>
 
       <ul className="mt-4 space-y-2">

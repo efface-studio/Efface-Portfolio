@@ -76,6 +76,10 @@ body {
   overflow: hidden;
 }
 
+.resume-sheet {
+  padding-inline: 13mm;
+}
+
 .slide {
   width: 297mm;
   height: 210mm;
@@ -85,6 +89,14 @@ body {
   border-radius: 10px;
   box-shadow: var(--sheet-shadow);
   overflow: hidden;
+}
+
+.slide.empty-landscape {
+  width: 100%;
+  max-width: 297mm;
+  height: auto;
+  aspect-ratio: 297 / 210;
+  padding: 0;
 }
 
 .stage {

@@ -1,34 +1,22 @@
-import VerticalDoc from "@/components/VerticalDoc";
-import Controls from "@/components/Controls";
-import PageScaler from "@/components/PageScaler";
-import PageLightbox from "@/components/PageLightbox";
-import SiteAside from "@/components/SiteAside";
+import type { Metadata } from "next";
+import ResumeDoc from "@/components/ResumeDoc";
+import PortraitStage from "@/components/PortraitStage";
+import { getContent } from "@/lib/content";
+import { resumeCopy } from "@/lib/resume";
 
-export default async function Home({
-  searchParams,
-}: {
-  searchParams: Promise<{ lang?: string }>;
-}) {
-  const { lang } = await searchParams;
-  const l = lang === "en" ? "en" : "ko";
+type HomeProps = { searchParams: Promise<{ lang?: string }> };
 
+export async function generateMetadata({ searchParams }: HomeProps): Promise<Metadata> {
+  const lang = (await searchParams).lang === "en" ? "en" : "ko";
+  const { role, summary } = resumeCopy[lang];
+  return { title: `${getContent(lang).profile.name} · ${role}`, description: summary };
+}
+
+export default async function Home({ searchParams }: HomeProps) {
+  const lang = (await searchParams).lang === "en" ? "en" : "ko";
   return (
-    <main className="stage px-8 pb-28 pt-14">
-      <div className="mx-auto flex max-w-[1320px] flex-col gap-12 lg:flex-row lg:items-start lg:gap-14">
-        <SiteAside lang={l} />
-        <div className="min-w-0 flex-1">
-          <PageLightbox
-            pageSelector=".doc-page"
-            pageWidthMm={210}
-            pageHeightMm={297}
-          >
-            <PageScaler widthMm={210}>
-              <VerticalDoc lang={l} />
-            </PageScaler>
-          </PageLightbox>
-        </div>
-      </div>
-      <Controls lang={l} />
-    </main>
+    <PortraitStage lang={lang} asideIntro={resumeCopy[lang].asideIntro}>
+      <ResumeDoc lang={lang} />
+    </PortraitStage>
   );
 }

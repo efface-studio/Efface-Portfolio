@@ -6,6 +6,7 @@ export type UiStrings = {
   // floating controls
   docLabel: string;
   docSub: string;
+  draftLabel: string;
   deckLabel: string;
   deckSub: string;
   pdf: string;
@@ -76,11 +77,12 @@ export type UiStrings = {
 export const ui: Record<Lang, UiStrings> = {
   ko: {
     docLabel: "세로",
-    docSub: "문서",
+    docSub: "이력서",
+    draftLabel: "시안1",
     deckLabel: "가로",
     deckSub: "덱",
     pdf: "PDF 다운로드",
-    printHint: "인쇄 대화상자에서 ‘PDF로 저장’(대상: PDF로 저장)을 선택하세요",
+    printHint: "‘PDF로 저장’을 선택하세요. 파일 이름을 바꿀 때는 끝에 .pdf를 남겨 주세요.",
     careerTitle: "경력 · 학력",
     stackTitle: "기술 스택",
     awardsTitle: "수상 내역",
@@ -136,11 +138,12 @@ export const ui: Record<Lang, UiStrings> = {
   },
   en: {
     docLabel: "Doc",
-    docSub: "A4",
+    docSub: "Résumé",
+    draftLabel: "Draft 1",
     deckLabel: "Deck",
     deckSub: "16:9",
     pdf: "Download PDF",
-    printHint: "In the print dialog, choose ‘Save as PDF’ as the destination",
+    printHint: "Choose ‘Save as PDF’. If you rename the file, keep .pdf at the end.",
     careerTitle: "Career & Education",
     stackTitle: "Tech Stack",
     awardsTitle: "Awards & Honors",
