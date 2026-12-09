@@ -363,7 +363,7 @@ export const resumeProjects: ResumeProject[] = [
     links: [
       { kind: "web", url: "https://sjyc.efface.dev/" },
       { kind: "clientRepo", url: `https://github.com/${repositories.sjycWeb}` },
-      { kind: "appCode", url: `https://github.com/${repositories.sjycMobile}/tree/main/src/user` },
+      { kind: "mobileRepo", url: `https://github.com/${repositories.sjycMobile}` },
       { kind: "serverRepo", url: `https://github.com/${repositories.sjycServer}` },
     ],
     ko: {
@@ -407,7 +407,7 @@ export const resumeProjects: ResumeProject[] = [
     links: [
       { kind: "web", url: "https://sjyc.efface.dev/admin" },
       { kind: "clientRepo", url: `https://github.com/${repositories.sjycWeb}/tree/main/src/app/admin` },
-      { kind: "appCode", url: `https://github.com/${repositories.sjycMobile}/tree/main/src/admin` },
+      { kind: "mobileRepo", url: `https://github.com/${repositories.sjycMobile}` },
       { kind: "serverRepo", url: `https://github.com/${repositories.sjycServer}` },
     ],
     ko: {
