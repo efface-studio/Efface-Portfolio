@@ -110,7 +110,7 @@ function ProjectList({ lang, projects, pageNumber, workUrl }: {
             {project.customers && (
               <p className="mt-1.5 text-[14px] text-[#545454]">
                 <strong className="mr-2 font-semibold text-[#333]">{t.customers}</strong>
-                <span lang="ko">{project.customers.join(" · ")}</span>
+                <span lang="ko">{project.customers.join(" · ")}</span>{" "}{t.customersSuffix}
               </p>
             )}
           </section>

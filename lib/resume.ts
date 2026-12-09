@@ -31,6 +31,7 @@ export const resumeCopy = {
       shop: "쇼핑몰",
     },
     customers: "사용 기업",
+    customersSuffix: "등",
   },
   en: {
     label: "Résumé",
@@ -54,5 +55,6 @@ export const resumeCopy = {
       shop: "Storefront",
     },
     customers: "Organizations using Rooti",
+    customersSuffix: "and others",
   },
 };
