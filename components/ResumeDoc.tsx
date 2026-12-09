@@ -5,14 +5,20 @@ const copy = {
   ko: {
     label: "이력서",
     headline: "iOS 앱과 사내 업무 도구를 만듭니다.",
-    summary: "기숙사 외출 앱 GOMS의 기획과 iOS 개발을 맡아 App Store에 배포했습니다. 매주 400명 이상의 학생이 사용합니다.",
+    summary: "기숙사 외출 앱 GOMS의 기획과 iOS 개발을 맡아 App Store에 배포했습니다. 운영 당시 매주 400명 이상의 학생이 사용했습니다.",
+    work: "efface 프로젝트",
+    qr: "GOMS · QR 중복 스캔 방지",
+    overtime: "HiNest · 추가근무 신청서 PDF",
     experience: "경력",
     education: "학력",
   },
   en: {
     label: "Résumé",
     headline: "I build iOS apps and internal tools.",
-    summary: "I led product planning and worked on the iOS app for GOMS, a dormitory check-out service. I shipped it to the App Store. More than 400 students use it each week.",
+    summary: "I led product planning and worked on the iOS app for GOMS, a dormitory check-out service. I shipped it to the App Store. It served more than 400 students a week.",
+    work: "efface projects",
+    qr: "GOMS · Preventing duplicate QR scans",
+    overtime: "HiNest · Overtime request PDFs",
     experience: "Work experience",
     education: "Education",
   },
@@ -32,6 +38,20 @@ export default function ResumeDoc({ lang }: { lang: Lang }) {
           summary={t.summary}
         />
         <p className="mt-2 text-[10.5px] font-semibold text-accent">{c.profile.note}</p>
+
+        <ul className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[9.5px] font-semibold text-accent">
+          {[
+            [t.work, c.studio.fullUrl + "/#work"],
+            [t.qr, "https://github.com/team-haribo/GOMS-iOS-V2/pull/275"],
+            [t.overtime, "https://github.com/efface-studio/HiNest/pull/1090"],
+          ].map(([label, href]) => (
+            <li key={href}>
+              <a href={href} target="_blank" rel="noreferrer" className="hover:underline">
+                {label} <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
 
         <section className="mt-4">
           <SectionHead title={t.experience} label="Experience" />
