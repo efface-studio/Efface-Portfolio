@@ -33,11 +33,11 @@ export default function ResumeDoc({ lang }: { lang: Lang }) {
 
       <DocPage n={2} total={2} c={c}>
         <section id="projects" aria-labelledby="projects-title" className="break-keep">
-          <header className="flex items-baseline justify-between gap-4 border-b border-fg/20 pb-4">
-            <h2 id="projects-title" className="text-[26px] font-extrabold tracking-tight">
-              {t.projects}
+          <header className="mb-3 flex items-baseline justify-between gap-4 border-b border-[#ccc] pb-1.5">
+            <h2 id="projects-title" aria-label={t.projects} lang="en" className="text-[16px] font-bold tracking-[0.08em] uppercase">
+              Projects
             </h2>
-            <a href={c.studio.fullUrl + "/#work"} className="text-[10px] font-semibold text-accent hover:underline">
+            <a href={c.studio.fullUrl + "/#work"} className="text-[11px] text-[#0066cc] hover:underline">
               {t.work} ↗
             </a>
           </header>
@@ -45,21 +45,24 @@ export default function ResumeDoc({ lang }: { lang: Lang }) {
           {resumeProjects.map((project) => {
             const item = project[lang];
             return (
-              <section key={project.pr} className="grid grid-cols-[26mm_1fr] gap-5 border-b border-line py-7">
-                <div className="pt-1">
-                  <p className="text-[12px] font-bold text-fg">{project.year}</p>
-                  <p className="mt-1 text-[10px] leading-[1.6] text-muted">{item.role}</p>
-                </div>
-                <div>
-                  <h3 className="text-[19px] font-extrabold tracking-tight">{item.name}</h3>
-                  <p className="mt-0.5 text-[12px] font-semibold">{item.service}</p>
-                  <p className="mt-3 text-[12px] leading-[1.7] text-muted">{item.overview}</p>
-                  <p className="mt-1.5 text-[12px] leading-[1.7]">{item.contribution}</p>
-                  <p className="mt-3 text-[10px] text-muted">{project.stack}</p>
-                  <a href={project.pr} className="mt-1 inline-block text-[10px] font-semibold text-accent hover:underline">
-                    {item.link} ↗
-                  </a>
-                </div>
+              <section key={project.pr} className="mb-5 text-[13.5px] leading-[1.55] text-[#333] last:mb-0">
+                <header className="flex flex-wrap items-baseline justify-between gap-x-3">
+                  <h3 className="text-[15.5px] font-bold text-[#1a1a1a]">
+                    {item.name} — {item.service}
+                  </h3>
+                  <p className="ml-auto text-right text-[12.5px]">{item.role} · {project.year}</p>
+                </header>
+                <p className="mt-1 text-[#545454]">{item.overview}</p>
+                <p className="mt-1 text-[13px] text-[#0066cc]">{project.stack}</p>
+                <ul className="mt-1 list-disc space-y-0.5 pl-4">
+                  {item.contributions.map((line) => <li key={line}>{line}</li>)}
+                  <li>
+                    {item.implementation}{" "}
+                    <a href={project.pr} aria-label={`${item.name} · ${item.link} (GitHub PR)`} className="whitespace-nowrap text-[11px] text-[#0066cc] underline underline-offset-2">
+                      PR ↗
+                    </a>
+                  </li>
+                </ul>
               </section>
             );
           })}
