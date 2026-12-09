@@ -53,12 +53,14 @@ export function Entry({ meta, children }: { meta: string; children: ReactNode })
 
 export function ProfileHeader({
   c: { profile, ui },
+  role = profile.role,
   label,
   headline,
   summary,
 }: {
   c: Content;
   label: string;
+  role?: string;
   headline: string;
   summary: string;
 }) {
@@ -81,7 +83,7 @@ export function ProfileHeader({
           </div>
           <div className="mt-2.5 flex items-baseline gap-2.5">
             <p className="text-[15px] font-bold text-accent">
-              {profile.role}
+              {role}
             </p>
             <span className="text-[10px] text-dim">·</span>
             <span className="text-[10px] text-dim">{profile.birth}</span>

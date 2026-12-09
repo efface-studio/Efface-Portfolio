@@ -39,7 +39,7 @@ const copy: Record<
   },
 };
 
-export default function SiteAside({ lang }: { lang: Lang }) {
+export default function SiteAside({ lang, intro }: { lang: Lang; intro?: string }) {
   const t = copy[lang];
 
   return (
@@ -51,7 +51,7 @@ export default function SiteAside({ lang }: { lang: Lang }) {
         {t.heading}
       </h2>
 
-      <p className="mt-4 text-[11.5px] leading-[1.85] text-muted">{t.p1}</p>
+      <p className="mt-4 text-[11.5px] leading-[1.85] text-muted">{intro ?? t.p1}</p>
       <p className="mt-2.5 text-[11.5px] leading-[1.85] text-muted">{t.p2}</p>
 
       <ul className="mt-4 space-y-2">
