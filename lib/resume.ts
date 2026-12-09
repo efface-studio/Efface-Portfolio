@@ -1,11 +1,12 @@
 import type { SkillGroup } from "./portfolio";
 
 export const resumeSkills: SkillGroup[] = [
-  { label: "Language", items: ["TypeScript", "Swift", "Python"] },
-  { label: "Web", items: ["React", "Next.js", "TanStack Query"] },
-  { label: "Mobile", items: ["React Native", "Expo", "UIKit", "SwiftUI"] },
-  { label: "Server · Data", items: ["FastAPI", "NestJS", "PostgreSQL", "Prisma"] },
-  { label: "Infra", items: ["Docker", "AWS S3", "GitHub Actions"] },
+  { label: "Language", items: ["TypeScript", "JavaScript", "Swift", "Python"] },
+  { label: "Web", items: ["React", "Next.js", "TanStack Query", "Zustand", "Tailwind CSS", "Vite"] },
+  { label: "Mobile", items: ["React Native", "Expo", "UIKit", "SwiftUI", "Swift Concurrency", "RxSwift", "Tuist"] },
+  { label: "Server", items: ["Node.js", "NestJS", "Express", "Fastify", "FastAPI", "Socket.IO"] },
+  { label: "Data", items: ["PostgreSQL", "SQLite", "Redis", "Prisma", "Drizzle"] },
+  { label: "Infra · AI", items: ["Docker", "AWS S3", "GitHub Actions", "Vercel", "Firebase (FCM)", "OpenAI"] },
 ];
 
 const resumeRole = "Full Stack · Product Manager";
