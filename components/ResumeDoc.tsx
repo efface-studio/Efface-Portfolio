@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { getContent, type Lang } from "@/lib/content";
 import { resumeCareer, resumeCopy, resumeSkills } from "@/lib/resume";
-import { projectPages } from "@/lib/resume-projects";
+import { projectPages, type ResumeProject } from "@/lib/resume-projects";
 import { DocPage, ResumeHeader, SectionHead, SkillSection } from "./document-parts";
 import { linkifyDesc } from "./refs";
 
@@ -40,6 +40,64 @@ function RecordLink({ href, children }: { href: string; children: ReactNode }) {
   return <a href={href} className="underline underline-offset-2">{children} ↗</a>;
 }
 
+function ProjectDetails({ project, lang, edition }: {
+  project: ResumeProject;
+  lang: Lang;
+  edition?: string;
+}) {
+  const item = project[lang];
+  const t = resumeCopy[lang];
+  return (
+    <section className="mb-4 text-[15px] leading-[1.45] text-[#333] last:mb-0">
+      <header className="flex flex-wrap items-baseline justify-between gap-x-2">
+        {edition ? (
+          <h4 className="text-[16px] font-semibold text-[#1a1a1a]">{edition}</h4>
+        ) : (
+          <h3 className="text-[18px] font-bold text-[#1a1a1a]">{item.name} — {item.service}</h3>
+        )}
+        <p className="ml-auto text-right text-[14px]">{item.role} · {project.year}</p>
+      </header>
+      <p className="mt-1 text-[#545454]">{item.overview}</p>
+      <div className="my-1 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[13px]">
+        {project.links.map(({ kind, url }) => (
+          <a
+            key={url}
+            href={url}
+            aria-label={`${item.name} · ${t.links[kind]}`}
+            className="whitespace-nowrap text-[#0066cc] underline underline-offset-2"
+          >
+            {t.links[kind]} ↗
+          </a>
+        ))}
+      </div>
+      <p className="mt-0.5 text-[14px] text-[#0066cc]">{project.stack}</p>
+      <ul className="mt-1 list-disc pl-4">
+        {project.features.map((feature) => (
+          <li key={feature.en}>
+            {feature[lang]}
+            {feature.prs.map(({ repository, number }) => (
+              <a
+                key={`${repository}#${number}`}
+                href={`https://github.com/${repository}/pull/${number}`}
+                aria-label={`${item.name} · ${repository} PR #${number}`}
+                className="ml-1 whitespace-nowrap text-[13px] text-[#0066cc] underline underline-offset-2"
+              >
+                PR #{number}
+              </a>
+            ))}
+          </li>
+        ))}
+      </ul>
+      {project.customers && (
+        <p className="mt-1.5 text-[14px] text-[#545454]">
+          <strong className="mr-2 font-semibold text-[#333]">{t.customers}</strong>
+          <span lang="ko">{project.customers.join(" · ")}</span>{" "}{t.customersSuffix}
+        </p>
+      )}
+    </section>
+  );
+}
+
 function ProjectList({ lang, projects, pageNumber }: {
   lang: Lang;
   projects: (typeof projectPages)[number];
@@ -55,52 +113,21 @@ function ProjectList({ lang, projects, pageNumber }: {
       </h2>
 
       {projects.map((project) => {
+        if (!project.admin) {
+          return <ProjectDetails key={project.en.name} project={project} lang={lang} />;
+        }
+
         const item = project[lang];
+        const adminService = project.admin[lang].service;
         return (
-          <section key={project.en.name} className="mb-4 text-[15px] leading-[1.45] text-[#333] last:mb-0">
-            <header className="flex flex-wrap items-baseline justify-between gap-x-2">
-              <h3 className="text-[18px] font-bold text-[#1a1a1a]">
-                {item.name} — {item.service}
-              </h3>
-              <p className="ml-auto text-right text-[14px]">{item.role} · {project.year}</p>
-            </header>
-            <p className="mt-1 text-[#545454]">{item.overview}</p>
-            <div className="my-1 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[13px]">
-              {project.links.map(({ kind, url }) => (
-                <a
-                  key={url}
-                  href={url}
-                  aria-label={`${item.name} · ${t.links[kind]}`}
-                  className="whitespace-nowrap text-[#0066cc] underline underline-offset-2"
-                >
-                  {t.links[kind]} ↗
-                </a>
-              ))}
-            </div>
-            <p className="mt-0.5 text-[14px] text-[#0066cc]">{project.stack}</p>
-            <ul className="mt-1 list-disc pl-4">
-              {project.features.map((feature) => (
-                <li key={feature.en}>
-                  {feature[lang]}
-                  {feature.prs.map(({ repository, number }) => (
-                    <a
-                      key={`${repository}#${number}`}
-                      href={`https://github.com/${repository}/pull/${number}`}
-                      aria-label={`${item.name} · ${repository} PR #${number}`}
-                      className="ml-1 whitespace-nowrap text-[13px] text-[#0066cc] underline underline-offset-2"
-                    >
-                      PR #{number}
-                    </a>
-                  ))}
-                </li>
-              ))}
-            </ul>
-            {project.customers && (
-              <p className="mt-1.5 text-[14px] text-[#545454]">
-                <strong className="mr-2 font-semibold text-[#333]">{t.customers}</strong>
-                <span lang="ko">{project.customers.join(" · ")}</span>{" "}{t.customersSuffix}
-              </p>
-            )}
+          <section key={project.en.name} className="mb-4 last:mb-0">
+            <h3 className="mb-2 text-[18px] font-bold text-[#1a1a1a]">{item.name} — {item.service}</h3>
+            <ProjectDetails project={project} lang={lang} edition={t.userEdition} />
+            <ProjectDetails
+              project={project.admin}
+              lang={lang}
+              edition={adminService === item.service ? t.adminEdition : `${t.adminEdition} — ${adminService}`}
+            />
           </section>
         );
       })}

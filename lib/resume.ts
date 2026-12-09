@@ -48,6 +48,8 @@ export const resumeCopy = {
     asideIntro: "풀스택 개발자로서 이력서를 읽는 화면부터 열람 권한을 확인하는 서버까지 직접 만들고 싶었습니다.",
     projects: "주요 프로젝트",
     continued: "프로젝트 계속",
+    userEdition: "사용자용",
+    adminEdition: "관리자용",
     links: {
       web: "웹",
       devWeb: "개발 웹",
@@ -72,6 +74,8 @@ export const resumeCopy = {
     asideIntro: "As a full-stack developer, I wanted to build both the page you read and the server that controls access to it.",
     projects: "Selected projects",
     continued: "Projects continued",
+    userEdition: "User service",
+    adminEdition: "Admin service",
     links: {
       web: "Website",
       devWeb: "Dev site",

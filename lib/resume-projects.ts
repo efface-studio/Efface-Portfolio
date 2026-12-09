@@ -30,7 +30,7 @@ type ProjectIntro = {
   overview: string;
 };
 
-type ResumeProject = Record<Lang, ProjectIntro> & {
+export type ResumeProject = Record<Lang, ProjectIntro> & {
   year: string;
   stack: string;
   links: { kind: keyof typeof resumeCopy.ko.links; url: string }[];
@@ -512,9 +512,11 @@ const projects = {
   },
 } satisfies Record<string, ResumeProject>;
 
-export const projectPages: ResumeProject[][] = [
-  [projects.rooti, projects.rootiAdmin],
-  [projects.sjyc, projects.sjycAdmin],
+type ProjectWithEditions = ResumeProject & { admin?: ResumeProject };
+
+export const projectPages: ProjectWithEditions[][] = [
+  [{ ...projects.rooti, admin: projects.rootiAdmin }],
+  [{ ...projects.sjyc, admin: projects.sjycAdmin }],
   [projects.hiNest, projects.hwaso, projects.amoriginLab],
   [projects.twoPick, projects.luckgluck, projects.goms],
 ];
