@@ -135,13 +135,17 @@ export default function ResumeDoc({ lang }: { lang: Lang }) {
               {resumeCareer.map((entry) => {
                 const { name, role, period } = entry[lang];
                 return (
-                  <li key={entry.domain} className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-0.5">
-                    <h3 className="text-[15px] font-semibold">{name}</h3>
-                    <span className="text-right text-[13px] tabular-nums text-muted">{period}</span>
-                    <p className="text-[14px] text-muted">{role}</p>
-                    <a href={`https://${entry.domain}/`} className="justify-self-end text-[14px] text-muted underline decoration-fg/30 underline-offset-4 hover:text-fg focus-visible:text-fg">
-                      {entry.domain}
-                    </a>
+                  <li key={entry.domain} className="grid grid-cols-[8rem_minmax(0,1fr)] items-baseline gap-x-4">
+                    <span className="text-[13px] tabular-nums text-muted">{period}</span>
+                    <div>
+                      <h3 className="text-[15px] font-semibold">{name}</h3>
+                      <div className="mt-0.5 flex items-baseline justify-between gap-x-4">
+                        <p className="text-[14px] text-muted">{role}</p>
+                        <a href={`https://${entry.domain}/`} className="text-[14px] text-muted underline decoration-fg/30 underline-offset-4 hover:text-fg focus-visible:text-fg">
+                          {entry.domain}
+                        </a>
+                      </div>
+                    </div>
                   </li>
                 );
               })}
