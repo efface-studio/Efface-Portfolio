@@ -1,15 +1,10 @@
 import type { ReactNode } from "react";
 import { getContent, type Lang } from "@/lib/content";
 import { resumeCareer, resumeCopy, resumeSkills } from "@/lib/resume";
-import { resumeProjects } from "@/lib/resume-projects";
+import { projectPages } from "@/lib/resume-projects";
 import { DocPage, ResumeHeader, SectionHead, SkillSection } from "./document-parts";
 import { linkifyDesc } from "./refs";
 
-const PROJECTS_PER_PAGE = 4;
-const projectPages = Array.from(
-  { length: Math.ceil(resumeProjects.length / PROJECTS_PER_PAGE) },
-  (_, index) => resumeProjects.slice(index * PROJECTS_PER_PAGE, (index + 1) * PROJECTS_PER_PAGE),
-);
 const PAGE_COUNT = projectPages.length + 3;
 
 function RecordSection({ title, children }: { title: string; children: ReactNode }) {
@@ -47,7 +42,7 @@ function RecordLink({ href, children }: { href: string; children: ReactNode }) {
 
 function ProjectList({ lang, projects, pageNumber }: {
   lang: Lang;
-  projects: typeof resumeProjects;
+  projects: (typeof projectPages)[number];
   pageNumber: number;
 }) {
   const t = resumeCopy[lang];
