@@ -87,6 +87,14 @@ body {
   overflow: hidden;
 }
 
+.slide.empty-landscape {
+  width: 100%;
+  max-width: 297mm;
+  height: auto;
+  aspect-ratio: 297 / 210;
+  padding: 0;
+}
+
 .stage {
   min-height: 100vh;
   background: var(--backdrop);

@@ -61,21 +61,10 @@ function SegLink({
 /** Floating control bar — view toggle + language toggle + PDF action. */
 export default function Controls({ lang }: { lang: Lang }) {
   const pathname = usePathname() ?? "/";
-  const isDeck = pathname.startsWith("/deck");
-  const isPlan = pathname.startsWith("/business-plan");
-  const isPortfolio = pathname.startsWith("/portfolio");
+  const isPlan = pathname === "/business-plan";
+  const hasPdf = pathname === "/" || pathname === "/draft-1" || isPlan;
   const t = ui[lang];
-
-  // The view toggle preserves the current language; the language toggle
-  // preserves the current view.
   const langQuery = lang === "en" ? "?lang=en" : "";
-  const view = isPlan
-    ? "/business-plan"
-    : isPortfolio
-      ? "/portfolio"
-      : isDeck
-        ? "/deck"
-        : "/";
 
   // Hide the bar while a lightbox is open — the lightboxes mark this by
   // adding a `lightbox-open` class to <html>.
@@ -96,23 +85,28 @@ export default function Controls({ lang }: { lang: Lang }) {
 
   return (
     <div className="no-print fixed inset-x-0 bottom-5 z-50 flex justify-center px-4">
-      <div className="flex items-center gap-1 rounded-full border border-line-2 bg-bg/90 p-1.5 shadow-[0_10px_30px_-10px_rgba(16,16,24,0.32)] backdrop-blur-md">
-        <div className="flex items-center rounded-full bg-surface-2 p-0.5">
+      <div className="flex max-w-full flex-wrap items-center justify-center gap-1 rounded-2xl border border-line-2 bg-bg/90 p-1.5 shadow-[0_10px_30px_-10px_rgba(16,16,24,0.32)] backdrop-blur-md sm:rounded-full">
+        <nav aria-label={lang === "ko" ? "문서 선택" : "Documents"} className="flex max-w-full flex-wrap justify-center rounded-full bg-surface-2 p-0.5">
           <SegLink
             href={"/" + langQuery}
-            active={!isDeck && !isPlan && !isPortfolio}
+            active={pathname === "/"}
             label={t.docLabel}
             sub={t.docSub}
           />
           <SegLink
+            href={"/draft-1" + langQuery}
+            active={pathname === "/draft-1"}
+            label={t.draftLabel}
+          />
+          <SegLink
             href={"/deck" + langQuery}
-            active={isDeck}
+            active={pathname === "/deck"}
             label={t.deckLabel}
             sub={t.deckSub}
           />
           <SegLink
             href={"/portfolio" + langQuery}
-            active={isPortfolio}
+            active={pathname === "/portfolio"}
             label={t.portfolioLabel}
             sub={t.portfolioSub}
           />
@@ -122,13 +116,13 @@ export default function Controls({ lang }: { lang: Lang }) {
             label={t.planLabel}
             sub="efface"
           />
-        </div>
-        <div className="mx-0.5 h-6 w-px bg-line-2" />
+        </nav>
+        <div className="mx-0.5 hidden h-6 w-px bg-line-2 sm:block" />
         <div className="flex items-center rounded-full bg-surface-2 p-0.5">
-          <SegLink href={view} active={lang === "ko"} label="KR" />
-          <SegLink href={view + "?lang=en"} active={lang === "en"} label="EN" />
+          <SegLink href={pathname} active={lang === "ko"} label="KR" />
+          <SegLink href={pathname + "?lang=en"} active={lang === "en"} label="EN" />
         </div>
-        <div className="mx-0.5 h-6 w-px bg-line-2" />
+        {hasPdf && <div className="mx-0.5 h-6 w-px bg-line-2" />}
         {isPlan ? (
           <a
             href={`/docs/efface-business-plan-${lang}.pdf`}
@@ -139,7 +133,7 @@ export default function Controls({ lang }: { lang: Lang }) {
             <DownloadIcon />
             <span className="hidden sm:inline">{t.pdf}</span>
           </a>
-        ) : (
+        ) : hasPdf ? (
           <button
             type="button"
             onClick={() => window.print()}
@@ -150,7 +144,7 @@ export default function Controls({ lang }: { lang: Lang }) {
             <DownloadIcon />
             <span className="hidden sm:inline">{t.pdf}</span>
           </button>
-        )}
+        ) : null}
       </div>
     </div>
   );

@@ -6,6 +6,7 @@ export type UiStrings = {
   // floating controls
   docLabel: string;
   docSub: string;
+  draftLabel: string;
   deckLabel: string;
   deckSub: string;
   pdf: string;
@@ -76,7 +77,8 @@ export type UiStrings = {
 export const ui: Record<Lang, UiStrings> = {
   ko: {
     docLabel: "세로",
-    docSub: "문서",
+    docSub: "이력서",
+    draftLabel: "시안1",
     deckLabel: "가로",
     deckSub: "덱",
     pdf: "PDF 다운로드",
@@ -136,7 +138,8 @@ export const ui: Record<Lang, UiStrings> = {
   },
   en: {
     docLabel: "Doc",
-    docSub: "A4",
+    docSub: "Résumé",
+    draftLabel: "Draft 1",
     deckLabel: "Deck",
     deckSub: "16:9",
     pdf: "Download PDF",

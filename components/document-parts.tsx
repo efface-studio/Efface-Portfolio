@@ -1,0 +1,170 @@
+/* eslint-disable @next/next/no-img-element */
+import type { ReactNode } from "react";
+import type { Content } from "@/lib/content";
+import { profilePhoto } from "@/lib/assets";
+
+export function DocPage({
+  n,
+  total,
+  c,
+  children,
+}: {
+  n: number;
+  total: number;
+  c: Content;
+  children: ReactNode;
+}) {
+  return (
+    <div className="doc-page page-doc flex flex-col text-fg">
+      <div className="flex min-h-0 flex-1 flex-col">{children}</div>
+      <div className="mt-6 flex items-center justify-between border-t border-line pt-2.5 text-[8.5px] tracking-wide text-dim">
+        <span>{c.profile.footer}</span>
+        <span>
+          {String(n).padStart(2, "0")} &nbsp;/&nbsp; {String(total).padStart(2, "0")}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/** Section header — title left, English label right, hairline under. */
+export function SectionHead({ title, label }: { title: string; label: string }) {
+  return (
+    <div className="mb-2.5 flex items-baseline justify-between border-b border-fg/20 pb-2">
+      <h2 className="text-[15px] font-bold tracking-tight">{title}</h2>
+      <span className="text-[8.5px] font-bold uppercase tracking-[0.2em] text-dim">
+        {label}
+      </span>
+    </div>
+  );
+}
+
+/** Meta-left / content-right entry row (Brittany Chiang pattern). */
+export function Entry({ meta, children }: { meta: string; children: ReactNode }) {
+  return (
+    <div className="grid grid-cols-[26mm_1fr] gap-5">
+      <span className="pt-[3px] text-[8.5px] font-semibold uppercase tracking-wide text-dim">
+        {meta}
+      </span>
+      <div>{children}</div>
+    </div>
+  );
+}
+
+export function ProfileHeader({
+  c: { profile, ui },
+  label,
+  headline,
+  summary,
+}: {
+  c: Content;
+  label: string;
+  headline: string;
+  summary: string;
+}) {
+  const photo = profilePhoto();
+  return (
+    <header>
+      <div className="text-[8.5px] font-bold uppercase tracking-[0.22em] text-dim">
+        <span>{label}</span>
+      </div>
+
+      <div className="mt-5 flex items-start justify-between gap-8">
+        <div className="min-w-0 flex-1">
+          <div className="flex items-baseline gap-3">
+            <h1 className="text-[36px] font-extrabold leading-[1] tracking-[-0.04em]">
+              {profile.name}
+            </h1>
+            <span className="text-[13px] font-bold uppercase tracking-[0.18em] text-dim">
+              {profile.nameEn}
+            </span>
+          </div>
+          <div className="mt-2.5 flex items-baseline gap-2.5">
+            <p className="text-[15px] font-bold text-accent">
+              {profile.role}
+            </p>
+            <span className="text-[10px] text-dim">·</span>
+            <span className="text-[10px] text-dim">{profile.birth}</span>
+          </div>
+          <p className="mt-3 max-w-[110mm] text-[20px] font-extrabold leading-[1.4] tracking-[-0.015em]">
+            {headline}
+          </p>
+          <p className="mt-2 max-w-[116mm] text-[11px] leading-[1.6] text-muted">
+            {summary}
+          </p>
+        </div>
+        {photo ? (
+          <img
+            src={photo}
+            alt={profile.name}
+            className="-mt-4 h-[52mm] w-[40mm] shrink-0 rounded-lg object-cover"
+          />
+        ) : (
+          <div className="-mt-4 flex h-[52mm] w-[40mm] shrink-0 items-center justify-center rounded-lg bg-fg">
+            <span className="text-[40px] font-extrabold text-bg">
+              {profile.name.charAt(0)}
+            </span>
+          </div>
+        )}
+      </div>
+
+      <div className="mt-3 grid grid-cols-3 gap-x-6 gap-y-1 border-t border-fg/20 pt-2">
+        {[
+          [ui.contactEmail, profile.contact.email, `mailto:${profile.contact.email}`],
+          [
+            ui.contactPhone,
+            profile.contact.phone,
+            `tel:${profile.contact.phone.replace(/[^\d+]/g, "")}`,
+          ],
+          ["GitHub", profile.contact.github, profile.contact.githubUrl],
+          ["LinkedIn", profile.contact.linkedin, profile.contact.linkedinUrl],
+          [ui.contactAppStore, ui.viewAppStore, profile.contact.appStore],
+        ].map(([k, v, href]) => (
+          <span key={k} className="flex items-baseline gap-2">
+            <span className="w-[13mm] shrink-0 text-[9px] font-bold uppercase tracking-wide text-dim">
+              {k}
+            </span>
+            {href ? (
+              <a
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                className={`text-[12.5px] font-semibold ${
+                  href === profile.contact.appStore
+                    ? "text-accent"
+                    : "text-fg"
+                }`}
+              >
+                {v}
+              </a>
+            ) : (
+              <span className="text-[12.5px] font-semibold">{v}</span>
+            )}
+          </span>
+        ))}
+      </div>
+    </header>
+  );
+}
+
+export function SkillSection({ c: { skillGroups, ui } }: { c: Content }) {
+  return (
+    <section className="mt-4">
+      <SectionHead title={ui.stackTitle} label="Stack" />
+      <div className="space-y-2">
+        {skillGroups.map((g) => (
+          <Entry key={g.label} meta={g.label}>
+            <p className="text-[10.5px] leading-[1.7]">
+              {g.items.map((it, i) => (
+                <span key={it}>
+                  {i > 0 && <span className="text-dim"> · </span>}
+                  <span className="text-fg">{it}</span>
+                </span>
+              ))}
+            </p>
+          </Entry>
+        ))}
+      </div>
+    </section>
+  );
+}
