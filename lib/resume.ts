@@ -1,3 +1,13 @@
+import type { SkillGroup } from "./portfolio";
+
+export const resumeSkills: SkillGroup[] = [
+  { label: "Language", items: ["TypeScript", "Swift", "Python"] },
+  { label: "Web", items: ["React", "Next.js", "TanStack Query"] },
+  { label: "Mobile", items: ["React Native", "Expo", "UIKit", "SwiftUI"] },
+  { label: "Server · Data", items: ["FastAPI", "NestJS", "PostgreSQL", "Prisma"] },
+  { label: "Infra", items: ["Docker", "AWS S3", "GitHub Actions"] },
+];
+
 export const resumeCopy = {
   ko: {
     label: "이력서",
@@ -7,7 +17,19 @@ export const resumeCopy = {
     asideIntro: "풀스택 개발자로서 이력서를 읽는 화면부터 열람 권한을 확인하는 서버까지 직접 만들고 싶었습니다.",
     projects: "주요 프로젝트",
     work: "efface 프로젝트 목록",
-    website: "서비스",
+    continued: "프로젝트 계속",
+    privatePRs: "PR은 저장소 권한 필요",
+    links: {
+      web: "웹",
+      devWeb: "개발 웹",
+      restrictedWeb: "웹 (권한 필요)",
+      apple: "App Store",
+      google: "Google Play",
+      desktop: "데스크톱 다운로드",
+      github: "GitHub",
+      privateGithub: "GitHub (비공개)",
+      shop: "쇼핑몰",
+    },
     customers: "사용 기업",
   },
   en: {
@@ -18,7 +40,19 @@ export const resumeCopy = {
     asideIntro: "As a full-stack developer, I wanted to build both the page you read and the server that controls access to it.",
     projects: "Selected projects",
     work: "More projects at efface",
-    website: "Website",
+    continued: "Projects continued",
+    privatePRs: "PRs require repository access",
+    links: {
+      web: "Website",
+      devWeb: "Dev site",
+      restrictedWeb: "Website (restricted)",
+      apple: "App Store",
+      google: "Google Play",
+      desktop: "Desktop download",
+      github: "GitHub",
+      privateGithub: "GitHub (private)",
+      shop: "Storefront",
+    },
     customers: "Organizations using Rooti",
   },
 };

@@ -1,11 +1,16 @@
 import type { ReactNode } from "react";
 import { getContent, type Lang } from "@/lib/content";
-import { resumeCopy } from "@/lib/resume";
+import { resumeCopy, resumeSkills } from "@/lib/resume";
 import { resumeProjects } from "@/lib/resume-projects";
 import { DocPage, ProfileHeader, ProfileSections } from "./document-parts";
 import { linkifyDesc } from "./refs";
 
-const PAGE_COUNT = 4;
+const PROJECTS_PER_PAGE = 4;
+const projectPages = Array.from(
+  { length: Math.ceil(resumeProjects.length / PROJECTS_PER_PAGE) },
+  (_, index) => resumeProjects.slice(index * PROJECTS_PER_PAGE, (index + 1) * PROJECTS_PER_PAGE),
+);
+const PAGE_COUNT = projectPages.length + 3;
 
 function RecordSection({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -40,6 +45,81 @@ function RecordLink({ href, children }: { href: string; children: ReactNode }) {
   return <a href={href} className="underline underline-offset-2">{children} ↗</a>;
 }
 
+function ProjectList({ lang, projects, pageNumber, workUrl }: {
+  lang: Lang;
+  projects: typeof resumeProjects;
+  pageNumber: number;
+  workUrl: string;
+}) {
+  const t = resumeCopy[lang];
+  const continued = pageNumber > 1;
+  const id = continued ? `projects-${pageNumber}` : "projects";
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className="break-keep">
+      <header className="mb-3 flex items-baseline justify-between gap-4 border-b border-[#ccc] pb-1.5">
+        <h2 id={`${id}-title`} aria-label={continued ? t.continued : t.projects} lang="en" className="text-[20px] font-bold tracking-[0.08em] uppercase">
+          {continued ? "Projects (continued)" : "Projects"}
+        </h2>
+        <a href={workUrl} className="text-[13px] text-[#0066cc] hover:underline">
+          {t.work} ↗
+        </a>
+      </header>
+
+      {projects.map((project) => {
+        const item = project[lang];
+        return (
+          <section key={project.en.name} className="mb-3 text-[15px] leading-[1.45] text-[#333] last:mb-0">
+            <header className="flex flex-wrap items-baseline justify-between gap-x-2">
+              <h3 className="text-[18px] font-bold text-[#1a1a1a]">
+                {item.name} — {item.service}
+              </h3>
+              <p className="ml-auto text-right text-[14px]">{item.role} · {project.year}</p>
+            </header>
+            <p className="mt-1 text-[#545454]">{item.overview}</p>
+            <div className="my-1 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[13px]">
+              {project.links.map(({ kind, url }) => (
+                <a
+                  key={url}
+                  href={url}
+                  aria-label={`${item.name} · ${t.links[kind]}`}
+                  className="whitespace-nowrap text-[#0066cc] underline underline-offset-2"
+                >
+                  {t.links[kind]} ↗
+                </a>
+              ))}
+              {project.privatePRs && <span className="text-[#545454]">{t.privatePRs}</span>}
+            </div>
+            <p className="mt-0.5 text-[14px] text-[#0066cc]">{project.stack}</p>
+            <ul className="mt-1 list-disc pl-4">
+              {project.features.map((feature) => (
+                <li key={feature.en}>
+                  {feature[lang]}
+                  {feature.prs.map(({ repository, number }) => (
+                    <a
+                      key={`${repository}#${number}`}
+                      href={`https://github.com/${repository}/pull/${number}`}
+                      aria-label={`${item.name} · ${repository} PR #${number}`}
+                      className="ml-1 whitespace-nowrap text-[13px] text-[#0066cc] underline underline-offset-2"
+                    >
+                      PR #{number}
+                    </a>
+                  ))}
+                </li>
+              ))}
+            </ul>
+            {project.customers && (
+              <p className="mt-1.5 text-[14px] text-[#545454]">
+                <strong className="mr-2 font-semibold text-[#333]">{t.customers}</strong>
+                <span lang="ko">{project.customers.join(" · ")}</span>
+              </p>
+            )}
+          </section>
+        );
+      })}
+    </section>
+  );
+}
+
 export default function ResumeDoc({ lang }: { lang: Lang }) {
   const c = getContent(lang);
   const t = resumeCopy[lang];
@@ -50,70 +130,17 @@ export default function ResumeDoc({ lang }: { lang: Lang }) {
         <div className="resume-profile [--accent:#0066cc] [--accent-soft:#0066cc0d]">
           <ProfileHeader c={c} label={t.label} role={t.role} headline={t.headline} summary={t.summary} />
           <p className="mt-3 text-[14px] font-semibold text-accent">{c.profile.note}</p>
-          <ProfileSections c={c} includeAwards={false} />
+          <ProfileSections c={c} skills={resumeSkills} includeAwards={false} />
         </div>
       </DocPage>
 
-      <DocPage className="resume-sheet" n={2} total={PAGE_COUNT} c={c}>
-        <section id="projects" aria-labelledby="projects-title" className="break-keep">
-          <header className="mb-3 flex items-baseline justify-between gap-4 border-b border-[#ccc] pb-1.5">
-            <h2 id="projects-title" aria-label={t.projects} lang="en" className="text-[20px] font-bold tracking-[0.08em] uppercase">
-              Projects
-            </h2>
-            <a href={c.studio.fullUrl + "/#work"} className="text-[13px] text-[#0066cc] hover:underline">
-              {t.work} ↗
-            </a>
-          </header>
+      {projectPages.map((projects, index) => (
+        <DocPage key={projects[0].en.name} className="resume-sheet" n={index + 2} total={PAGE_COUNT} c={c}>
+          <ProjectList lang={lang} projects={projects} pageNumber={index + 1} workUrl={c.studio.fullUrl + "/#work"} />
+        </DocPage>
+      ))}
 
-          {resumeProjects.map((project) => {
-            const item = project[lang];
-            return (
-              <section key={project.en.name} className="mb-3 text-[15px] leading-[1.45] text-[#333] last:mb-0">
-                <header className="flex flex-wrap items-baseline justify-between gap-x-2">
-                  <h3 className="text-[18px] font-bold text-[#1a1a1a]">
-                    {item.name} — {item.service}
-                  </h3>
-                  <p className="ml-auto text-right text-[14px]">{item.role} · {project.year}</p>
-                </header>
-                <p className="mt-1 text-[#545454]">
-                  {item.overview}
-                  {project.website && (
-                    <a href={project.website} aria-label={`${item.name} · ${t.website}`} className="ml-1 whitespace-nowrap text-[13px] text-[#0066cc] underline underline-offset-2">
-                      {t.website} ↗
-                    </a>
-                  )}
-                </p>
-                <p className="mt-0.5 text-[14px] text-[#0066cc]">{project.stack}</p>
-                <ul className="mt-1 list-disc pl-4">
-                  {project.features.map((feature) => (
-                    <li key={feature.en}>
-                      {feature[lang]}
-                      {feature.prs?.map((pr) => (
-                        <a
-                          key={pr}
-                          href={`${project.repository}/pull/${pr}`}
-                          aria-label={`${item.name} PR #${pr}`}
-                          className="ml-1 whitespace-nowrap text-[13px] text-[#0066cc] underline underline-offset-2"
-                        >
-                          PR #{pr}
-                        </a>
-                      ))}
-                    </li>
-                  ))}
-                </ul>
-                {project.customers && (
-                  <p className="mt-1.5 text-[14px] text-[#545454]">
-                    <strong className="mr-2 font-semibold text-[#333]">{t.customers}</strong>
-                    <span lang="ko">{project.customers.join(" · ")}</span>
-                  </p>
-                )}
-              </section>
-            );
-          })}
-        </section>
-      </DocPage>
-
-      <DocPage className="resume-sheet" n={3} total={PAGE_COUNT} c={c}>
+      <DocPage className="resume-sheet" n={PAGE_COUNT - 1} total={PAGE_COUNT} c={c}>
         <RecordSection title={c.ui.awardsTitle}>
           {c.awards.map((award) => (
             <RecordEntry key={award.title} title={award.title} date={award.date} detail={award.rank}>
@@ -141,7 +168,7 @@ export default function ResumeDoc({ lang }: { lang: Lang }) {
         </RecordSection>
       </DocPage>
 
-      <DocPage className="resume-sheet" n={4} total={PAGE_COUNT} c={c}>
+      <DocPage className="resume-sheet" n={PAGE_COUNT} total={PAGE_COUNT} c={c}>
         <RecordSection title={c.ui.exhibitionsTitle}>
           {c.showcases.map((event) => (
             <RecordEntry key={event.name} title={event.name} date={event.date}

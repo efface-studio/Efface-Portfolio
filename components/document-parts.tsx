@@ -151,8 +151,9 @@ export function ProfileHeader({
   );
 }
 
-export function ProfileSections({ c: { career, skillGroups, awards, ui }, includeAwards = true }: {
+export function ProfileSections({ c: { career, skillGroups, awards, ui }, skills = skillGroups, includeAwards = true }: {
   c: Content;
+  skills?: Content["skillGroups"];
   includeAwards?: boolean;
 }) {
   return (
@@ -179,7 +180,7 @@ export function ProfileSections({ c: { career, skillGroups, awards, ui }, includ
       <section className="mt-4">
         <SectionHead title={ui.stackTitle} label="Stack" />
         <div className="space-y-2">
-          {skillGroups.map((g) => (
+          {skills.map((g) => (
             <Entry key={g.label} meta={g.label}>
               <p className="text-[10.5px] in-[.resume-profile]:text-[14px] leading-[1.7]">
                 {g.items.map((it, i) => (
