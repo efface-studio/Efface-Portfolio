@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { getContent, type Lang } from "@/lib/content";
 import { resumeCopy, resumeSkills } from "@/lib/resume";
 import { resumeProjects } from "@/lib/resume-projects";
-import { DocPage, ProfileHeader, ProfileSections } from "./document-parts";
+import { DocPage, ResumeHeader, ProfileSections } from "./document-parts";
 import { linkifyDesc } from "./refs";
 
 const PROJECTS_PER_PAGE = 4;
@@ -128,7 +128,7 @@ export default function ResumeDoc({ lang }: { lang: Lang }) {
     <article lang={lang} aria-label={t.label} className="print-stack flex flex-col items-center gap-10">
       <DocPage className="resume-sheet" n={1} total={PAGE_COUNT} c={c}>
         <div className="resume-profile [--accent:#0066cc] [--accent-soft:#0066cc0d]">
-          <ProfileHeader c={c} label={t.label} role={t.role} headline={t.headline} summary={t.summary} />
+          <ResumeHeader c={c} role={t.role} summary={t.summary} birthLabel={t.birthLabel} />
           <ProfileSections c={c} skills={resumeSkills} includeAwards={false} />
         </div>
       </DocPage>

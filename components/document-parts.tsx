@@ -53,20 +53,88 @@ export function Entry({ meta, children }: { meta: string; children: ReactNode })
   );
 }
 
+function ProfilePortrait({ name, className = "" }: { name: string; className?: string }) {
+  const src = profilePhoto();
+  const frame = `h-[52mm] w-[40mm] shrink-0 rounded-lg ${className}`;
+  return src ? (
+    <img src={src} alt={name} className={`${frame} object-cover`} />
+  ) : (
+    <div className={`${frame} flex items-center justify-center bg-fg`}>
+      <span className="text-[40px] font-extrabold text-bg">{name.charAt(0)}</span>
+    </div>
+  );
+}
+
+function ProfileContacts({ c: { profile, ui }, className, birthLabel }: {
+  c: Content;
+  className: string;
+  birthLabel?: string;
+}) {
+  const { contact } = profile;
+  const entries: [label: string, value: string, href?: string][] = [
+    [ui.contactEmail, contact.email, `mailto:${contact.email}`],
+    [ui.contactPhone, contact.phone, `tel:${contact.phone.replace(/[^\d+]/g, "")}`],
+    ["GitHub", contact.github, contact.githubUrl],
+    ["LinkedIn", contact.linkedin, contact.linkedinUrl],
+    [ui.contactAppStore, ui.viewAppStore, contact.appStore],
+  ];
+  if (birthLabel) entries.push([birthLabel, profile.birth]);
+
+  return (
+    <dl className={className}>
+      {entries.map(([label, value, href]) => (
+        <div key={label} className="flex items-baseline gap-2">
+          <dt className="w-[13mm] shrink-0 text-[9px] font-bold uppercase tracking-wide text-dim in-[.resume-profile]:w-[18mm] in-[.resume-profile]:whitespace-nowrap in-[.resume-profile]:text-[11px] in-[.resume-profile]:text-muted">
+            {label}
+          </dt>
+          <dd className="text-[12.5px] font-semibold in-[.resume-profile]:text-[14px]">
+            {href ? (
+              <a href={href} target="_blank" rel="noreferrer" className={href === contact.appStore ? "text-accent" : "text-fg"}>
+                {value}
+              </a>
+            ) : value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+export function ResumeHeader({ c, role, summary, birthLabel }: {
+  c: Content;
+  role: string;
+  summary: string;
+  birthLabel: string;
+}) {
+  return (
+    <header>
+      <div className="flex items-start justify-between gap-6 border-b-2 border-fg pb-4">
+        <div className="min-w-0 flex-1">
+          <h1 className="text-[36px] font-bold leading-tight tracking-tight">{c.profile.name}</h1>
+          <p className="mt-1.5 text-[17px] text-muted">{role}</p>
+          <ProfileContacts c={c} birthLabel={birthLabel} className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2" />
+        </div>
+        <ProfilePortrait name={c.profile.name} />
+      </div>
+      <p className="mt-4 break-keep border-l-[3px] border-fg py-1.5 pl-4 text-[15px] leading-[1.7] text-[#333]">
+        {summary}
+      </p>
+    </header>
+  );
+}
+
 export function ProfileHeader({
-  c: { profile, ui },
-  role = profile.role,
+  c,
   label,
   headline,
   summary,
 }: {
   c: Content;
   label: string;
-  role?: string;
   headline: string;
   summary: string;
 }) {
-  const photo = profilePhoto();
+  const { profile } = c;
   return (
     <header>
       <div className="text-[8.5px] in-[.resume-profile]:text-[11px] font-bold uppercase tracking-[0.22em] text-dim">
@@ -85,7 +153,7 @@ export function ProfileHeader({
           </div>
           <div className="mt-2.5 flex items-baseline gap-2.5">
             <p className="text-[15px] in-[.resume-profile]:text-[19px] font-bold text-accent">
-              {role}
+              {profile.role}
             </p>
             <span className="text-[10px] in-[.resume-profile]:text-[12px] text-dim">·</span>
             <span className="text-[10px] in-[.resume-profile]:text-[12px] text-dim">{profile.birth}</span>
@@ -97,56 +165,10 @@ export function ProfileHeader({
             {summary}
           </p>
         </div>
-        {photo ? (
-          <img
-            src={photo}
-            alt={profile.name}
-            className="-mt-4 h-[52mm] w-[40mm] shrink-0 rounded-lg object-cover"
-          />
-        ) : (
-          <div className="-mt-4 flex h-[52mm] w-[40mm] shrink-0 items-center justify-center rounded-lg bg-fg">
-            <span className="text-[40px] font-extrabold text-bg">
-              {profile.name.charAt(0)}
-            </span>
-          </div>
-        )}
+        <ProfilePortrait name={profile.name} className="-mt-4" />
       </div>
 
-      <div className="mt-3 grid grid-cols-3 in-[.resume-profile]:grid-cols-[1.25fr_1fr_1fr] gap-x-6 in-[.resume-profile]:gap-x-3 gap-y-1 border-t border-fg/20 pt-2">
-        {[
-          [ui.contactEmail, profile.contact.email, `mailto:${profile.contact.email}`],
-          [
-            ui.contactPhone,
-            profile.contact.phone,
-            `tel:${profile.contact.phone.replace(/[^\d+]/g, "")}`,
-          ],
-          ["GitHub", profile.contact.github, profile.contact.githubUrl],
-          ["LinkedIn", profile.contact.linkedin, profile.contact.linkedinUrl],
-          [ui.contactAppStore, ui.viewAppStore, profile.contact.appStore],
-        ].map(([k, v, href]) => (
-          <span key={k} className="flex items-baseline gap-2 in-[.resume-profile]:flex-wrap in-[.resume-profile]:gap-y-0">
-            <span className="w-[13mm] shrink-0 text-[9px] in-[.resume-profile]:text-[11px] font-bold uppercase tracking-wide text-dim">
-              {k}
-            </span>
-            {href ? (
-              <a
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                className={`text-[12.5px] in-[.resume-profile]:text-[15px] font-semibold ${
-                  href === profile.contact.appStore
-                    ? "text-accent"
-                    : "text-fg"
-                }`}
-              >
-                {v}
-              </a>
-            ) : (
-              <span className="text-[12.5px] in-[.resume-profile]:text-[15px] font-semibold">{v}</span>
-            )}
-          </span>
-        ))}
-      </div>
+      <ProfileContacts c={c} className="mt-3 grid grid-cols-3 gap-x-6 gap-y-1 border-t border-fg/20 pt-2" />
     </header>
   );
 }
