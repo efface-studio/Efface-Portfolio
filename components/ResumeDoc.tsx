@@ -48,7 +48,7 @@ function ProjectDetails({ project, lang, edition }: {
   const item = project[lang];
   const t = resumeCopy[lang];
   return (
-    <section className="mb-4 text-[15px] leading-[1.45] text-[#333] last:mb-0">
+    <section className={`text-[15px] text-[#333] last:mb-0 ${lang === "en" ? "mb-2 leading-[1.32]" : "mb-4 leading-[1.45]"}`}>
       <header className="flex flex-wrap items-baseline justify-between gap-x-2">
         {edition ? (
           <h4 className="text-[16px] font-semibold text-[#1a1a1a]">{edition}</h4>
@@ -58,7 +58,7 @@ function ProjectDetails({ project, lang, edition }: {
         <p className="ml-auto text-right text-[14px]">{item.role} · {project.year}</p>
       </header>
       <p className="mt-1 text-[#545454]">{item.overview}</p>
-      <div className="my-1 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[13px]">
+      <div className={`flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[13px] ${lang === "en" ? "my-0.5" : "my-1"}`}>
         {project.links.map(({ kind, url }) => (
           <a
             key={url}

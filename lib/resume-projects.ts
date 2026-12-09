@@ -150,13 +150,13 @@ const projects = {
     ko: {
       name: "중구청소년센터",
       service: "통합 관리 서비스",
-      role: "웹·앱·서버 개발",
+      role: "1인 개발",
       overview: "청소년이 웹과 iOS·Android 앱에서 센터 일정을 살펴보고 프로그램이나 동아리에 참여할 수 있는 서비스입니다.",
     },
     en: {
       name: "Jung-gu Youth Center",
       service: "Integrated management platform",
-      role: "Web, mobile & backend",
+      role: "Solo developer",
       overview: "Young people can browse the center’s calendar, apply for programs, reserve rooms and join clubs on the web, iOS and Android.",
     },
     features: [
@@ -199,13 +199,13 @@ const projects = {
     ko: {
       name: "중구청소년센터 관리자",
       service: "통합 관리 서비스",
-      role: "웹·앱·서버 개발",
+      role: "1인 개발",
       overview: "센터 직원과 동아리 담당자가 웹과 iOS·Android 앱에서 신청을 심사하고 회원과 출석부를 관리합니다.",
     },
     en: {
       name: "Jung-gu Youth Center Admin",
       service: "Integrated management platform",
-      role: "Web, mobile & backend",
+      role: "Solo developer",
       overview: "Center staff and club managers review applications, manage rosters and take attendance on the web, iOS and Android.",
     },
     features: [
@@ -253,13 +253,13 @@ const projects = {
     ko: {
       name: "HiNest",
       service: "하이비츠 사내 업무 플랫폼",
-      role: "단독 기획·디자인·개발·운영",
+      role: "1인 개발",
       overview: "공지, 일정, 근태 기록과 전자결재를 한곳에서 처리하는 사내 서비스입니다.",
     },
     en: {
       name: "HiNest",
       service: "Internal workplace platform for Hivits",
-      role: "Solo designer, developer & operator",
+      role: "Solo developer",
       overview: "One workspace for company announcements, calendars, attendance records and approvals.",
     },
     features: [
@@ -300,13 +300,13 @@ const projects = {
     ko: {
       name: "화소(畫所)",
       service: "미술품·골동품 실시간 경매",
-      role: "웹·앱·서버 개발",
+      role: "1인 개발",
       overview: "작품에 실시간으로 입찰하고, 낙찰받은 작품의 결제와 배송까지 진행하는 장터입니다.",
     },
     en: {
       name: "Hwaso (畫所)",
       service: "Live art and antiques auctions",
-      role: "Web, mobile & backend",
+      role: "Solo developer",
       overview: "Collectors bid on works in real time and pay for delivery when they win.",
     },
     features: [
@@ -348,13 +348,13 @@ const projects = {
     ko: {
       name: "주식회사 아모리진랩 (AmoriginLab)",
       service: "공식 홈페이지·쇼핑몰",
-      role: "웹·서버 개발",
+      role: "1인 개발",
       overview: "수면과 스트레스를 연구하는 아모리진랩의 연구 자료를 살펴보고 웰니스 제품을 구매하는 사이트입니다.",
     },
     en: {
       name: "AmoriginLab",
       service: "Company website and online store",
-      role: "Web & backend",
+      role: "Solo developer",
       overview: "Visitors can explore the company’s sleep and stress research and shop for wellness products.",
     },
     features: [
@@ -390,13 +390,13 @@ const projects = {
     ko: {
       name: "2Pick",
       service: "토스증권 API 기반 주식 자동화 서비스",
-      role: "웹·서버 개발",
+      role: "1인 개발",
       overview: "연결한 계좌의 보유 종목과 실시간 시세를 확인하고 주문하는 웹 앱입니다.",
     },
     en: {
       name: "2Pick",
       service: "Stock trading automation with the Toss Securities API",
-      role: "Web & backend",
+      role: "Solo developer",
       overview: "A web app for tracking holdings, viewing live quotes and placing orders through the Toss Securities API.",
     },
     features: [
@@ -434,13 +434,13 @@ const projects = {
     ko: {
       name: "Luckgluck",
       service: "말랑이·키링 브랜드 자사몰",
-      role: "웹·서버 개발",
+      role: "1인 개발",
       overview: "고객이 상품 옵션을 골라 주문하는 모바일 중심 쇼핑몰과 상품·주문을 관리하는 운영 화면입니다.",
     },
     en: {
       name: "Luckgluck",
       service: "Online store for squishy toys and keyrings",
-      role: "Web & backend",
+      role: "Solo developer",
       overview: "A mobile-first shop with product options, checkout and an admin site for catalog and orders.",
     },
     features: [
@@ -515,8 +515,7 @@ const projects = {
 type ProjectWithEditions = ResumeProject & { admin?: ResumeProject };
 
 export const projectPages: ProjectWithEditions[][] = [
-  [{ ...projects.rooti, admin: projects.rootiAdmin }],
-  [{ ...projects.sjyc, admin: projects.sjycAdmin }],
-  [projects.hiNest, projects.hwaso, projects.amoriginLab],
-  [projects.twoPick, projects.luckgluck, projects.goms],
+  [{ ...projects.rooti, admin: projects.rootiAdmin }, projects.hwaso],
+  [{ ...projects.sjyc, admin: projects.sjycAdmin }, projects.hiNest],
+  [projects.amoriginLab, projects.twoPick, projects.luckgluck, projects.goms],
 ];
