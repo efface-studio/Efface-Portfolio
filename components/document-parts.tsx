@@ -110,8 +110,10 @@ export function ResumeHeader({ c, role, summary, birthLabel }: {
     <header>
       <div className="flex items-start justify-between gap-6 border-b-2 border-fg pb-4">
         <div className="min-w-0 flex-1">
-          <h1 className="text-[36px] font-bold leading-tight tracking-tight">{c.profile.name}</h1>
-          <p className="mt-1.5 text-[17px] text-muted">{role}</p>
+          <div className="flex items-baseline gap-3 whitespace-nowrap">
+            <h1 className="text-[36px] font-bold leading-tight tracking-tight">{c.profile.name}</h1>
+            <p lang="en" className="text-[17px] text-muted">{role}</p>
+          </div>
           <ProfileContacts c={c} birthLabel={birthLabel} className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2" />
         </div>
         <ProfilePortrait name={c.profile.name} />
