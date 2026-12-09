@@ -76,6 +76,10 @@ body {
   overflow: hidden;
 }
 
+.resume-sheet {
+  padding-inline: 13mm;
+}
+
 .slide {
   width: 297mm;
   height: 210mm;

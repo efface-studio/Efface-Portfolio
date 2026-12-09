@@ -85,13 +85,13 @@ export const resumeProjects: ResumeProject[] = [
     stack: "Next.js · React Native · NestJS · PostgreSQL · Socket.IO",
     repository: "https://github.com/efface-studio/hwaso",
     ko: {
-      name: "화소",
+      name: "화소(畫所)",
       service: "미술품·골동품 실시간 경매",
       role: "웹·앱·서버 개발",
       overview: "작품에 실시간으로 입찰하고, 낙찰받은 작품의 결제와 배송까지 진행하는 장터입니다.",
     },
     en: {
-      name: "Hwaso",
+      name: "Hwaso (畫所)",
       service: "Live art and antiques auctions",
       role: "Web, mobile & backend",
       overview: "Collectors bid on works in real time and pay for delivery when they win.",
