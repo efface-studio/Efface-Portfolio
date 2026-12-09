@@ -63,7 +63,7 @@ export const resumeProjects: ResumeProject[] = [
     features: [
       {
         ko: "웹에서 근무 공정과 확인 항목을 편집하고, 근로자 웹·앱에서 순서에 따라 안내·응답·휴식을 진행하는 기능 개발",
-        en: "Built a web editor for shift steps and checklists, plus guided tasks and breaks on web and mobile.",
+        en: "Built a shift checklist editor and guided tasks and breaks on web and mobile.",
         prs: [pr("rootiWeb", 474), pr("rootiMobile", 348)],
       },
       {
@@ -75,6 +75,11 @@ export const resumeProjects: ResumeProject[] = [
         ko: "퇴근 기록이 없는 근무는 서버에서 예정 종료 시각에 맞춰 마감하고 진행 중인 업무·휴식 기록도 함께 종료",
         en: "Added automatic clock-out to close unfinished tasks and breaks at the end of a shift.",
         prs: [pr("rootiServer", 539)],
+      },
+      {
+        ko: "보호자가 앱에서 근로자를 바꿔가며 일지를 확인하고, 다시 접속하면 마지막에 본 근로자를 표시",
+        en: "Let caregivers switch between workers’ journals and resume with the last worker they viewed.",
+        prs: [pr("rootiMobile", 89)],
       },
     ],
   },
@@ -101,13 +106,18 @@ export const resumeProjects: ResumeProject[] = [
     features: [
       {
         ko: "관리자 웹에 기업별 근로자 검색과 지각·근무 상태 필터를 추가하고, 앱에서도 담당 권한에 따라 근무 조회·휴가 승인 기능 제공",
-        en: "Built cross-company attendance filters on the web and role-based shift monitoring and leave approvals on mobile.",
+        en: "Built web attendance filters and role-based mobile shift tracking and leave approvals.",
         prs: [pr("rootiWeb", 554), pr("rootiAdmin", 2)],
       },
       {
         ko: "회사별 근로일지 PDF 양식을 미리 보고 변경하는 앱 화면과 선택한 양식으로 일지를 생성하는 서버 API 구현",
-        en: "Built mobile previews and a server API for selecting each company’s work journal PDF template.",
+        en: "Built a mobile PDF preview and API for selecting company journal templates.",
         prs: [pr("rootiAdmin", 57), pr("rootiServer", 603)],
+      },
+      {
+        ko: "관리자가 페트병 수거 기기 한 대에 근로자 여러 명을 검색해 함께 배정하는 기능 개발",
+        en: "Let managers find and assign multiple workers to one bottle collection kiosk.",
+        prs: [pr("rootiWeb", 590)],
       },
     ],
   },
@@ -141,6 +151,11 @@ export const resumeProjects: ResumeProject[] = [
         en: "Integrated Toss Payments for charges and refunds. Built shipping and seller settlement APIs.",
         prs: [pr("hwaso", 27)],
       },
+      {
+        ko: "판매자가 채팅에서 거래 상태를 바꾸고 구매자와 결제·배송·환불 이력을 함께 확인하도록 구현",
+        en: "Added trade status updates and an order history to buyer–seller chats.",
+        prs: [pr("hwaso", 123)],
+      },
     ],
   },
   {
@@ -167,13 +182,18 @@ export const resumeProjects: ResumeProject[] = [
     features: [
       {
         ko: "전자결재·문서 관리 화면과 데이터 모델을 설계하고 문서 검색 API와 실시간 알림 기능 구현",
-        en: "Built approval and document screens, data models, search APIs and real-time notifications.",
+        en: "Built document and approval screens, data models, search and live notifications.",
         prs: [pr("hinest", 3), pr("hinest", 4)],
       },
       {
         ko: "추가근무 내역으로 신청자·담당자 서명란이 있는 PDF 신청서를 생성해 근태 화면에서 내려받도록 구현",
         en: "Generated PDF overtime requests with signature fields from attendance records.",
         prs: [pr("hinest", 1090)],
+      },
+      {
+        ko: "미발송 급여명세서를 한꺼번에 이메일로 보내고, 실패한 건만 골라 다시 보내는 기능 개발",
+        en: "Added batch email delivery for unsent payslips and retries for failed deliveries.",
+        prs: [pr("hinest", 189)],
       },
     ],
   },
@@ -209,6 +229,11 @@ export const resumeProjects: ResumeProject[] = [
         en: "Switched local alerts to server-sent push notifications and shipped App Store releases v1.0.0–v1.5.0.",
         prs: [pr("goms", 285)],
       },
+      {
+        ko: "휴대폰 카메라로 QR을 읽을 수 없는 학생을 위해 학생회가 외출을 직접 등록하는 관리자 기능 개발",
+        en: "Built a manual check-out option for the student council when a student’s phone could not scan the QR code.",
+        prs: [pr("goms", 291)],
+      },
     ],
   },
   {
@@ -221,13 +246,13 @@ export const resumeProjects: ResumeProject[] = [
     privatePRs: true,
     ko: {
       name: "2Pick",
-      service: "토스증권 API 기반 주식 거래·분석",
+      service: "토스증권 API 기반 주식 자동화 서비스",
       role: "웹·서버 개발",
       overview: "연결한 계좌의 보유 종목과 실시간 시세를 확인하고 주문하는 웹 앱입니다.",
     },
     en: {
       name: "2Pick",
-      service: "Stock trading and analysis",
+      service: "Stock trading automation with the Toss Securities API",
       role: "Web & backend",
       overview: "A web app for tracking holdings, viewing live quotes and placing orders through the Toss Securities API.",
     },
@@ -241,6 +266,16 @@ export const resumeProjects: ResumeProject[] = [
         ko: "회원별로 증권 계좌를 연결하고 주문 처리·거래 내역 대조·알림을 계좌별로 분리",
         en: "Connected brokerage accounts per member and isolated order processing, reconciliation and notifications by account.",
         prs: [pr("twoPick", 108)],
+      },
+      {
+        ko: "전략별 예산과 손실 한도를 적용하고 AI 전략을 모의 체결과 실주문으로 나누어 실행하는 자동매매 기능 개발",
+        en: "Built paper and live execution for AI trading strategies, with per-strategy budgets and loss limits.",
+        prs: [pr("twoPick", 90)],
+      },
+      {
+        ko: "목표가·손절가를 함께 지정하거나 매수 체결 후 매도하도록 토스증권 조건주문 API를 웹 주문 화면에 연동",
+        en: "Integrated conditional orders for paired profit and stop-loss targets, or a sell order triggered by a buy.",
+        prs: [pr("twoPick", 28)],
       },
     ],
   },
@@ -271,6 +306,16 @@ export const resumeProjects: ResumeProject[] = [
         ko: "업로드한 상품 사진에서 두 크기의 썸네일을 만들고 상품 카드가 화면 크기에 맞는 이미지를 불러오도록 개선",
         en: "Generated two thumbnail sizes on upload and served responsive images on product cards.",
         prs: [pr("luckServer", 196), pr("luckWeb", 238)],
+      },
+      {
+        ko: "고객이 주문한 상품과 수량을 골라 반품·교환을 직접 신청하고 처리 상태를 확인하는 화면과 API 개발",
+        en: "Built the screens and API for customers to request returns or exchanges by item and track their status.",
+        prs: [pr("luckWeb", 138), pr("luckServer", 113)],
+      },
+      {
+        ko: "주문·입금·배송 상황은 고객에게, 새 주문 접수는 운영자에게 카카오 알림톡으로 발송하도록 연동",
+        en: "Integrated Kakao AlimTalk for customer order, payment and shipping updates and new-order alerts for staff.",
+        prs: [pr("luckServer", 190)],
       },
     ],
   },
