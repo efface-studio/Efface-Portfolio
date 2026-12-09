@@ -129,7 +129,6 @@ export default function ResumeDoc({ lang }: { lang: Lang }) {
       <DocPage className="resume-sheet" n={1} total={PAGE_COUNT} c={c}>
         <div className="resume-profile [--accent:#0066cc] [--accent-soft:#0066cc0d]">
           <ProfileHeader c={c} label={t.label} role={t.role} headline={t.headline} summary={t.summary} />
-          <p className="mt-3 text-[14px] font-semibold text-accent">{c.profile.note}</p>
           <ProfileSections c={c} skills={resumeSkills} includeAwards={false} />
         </div>
       </DocPage>
@@ -177,6 +176,7 @@ export default function ResumeDoc({ lang }: { lang: Lang }) {
             </RecordEntry>
           ))}
         </RecordSection>
+        <p id="military-service" className="mt-auto text-[14px] font-semibold text-[#0066cc]">{c.profile.note}</p>
       </DocPage>
     </article>
   );
