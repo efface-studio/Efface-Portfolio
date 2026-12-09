@@ -68,7 +68,7 @@ function ProjectList({ lang, projects, pageNumber, workUrl }: {
       {projects.map((project) => {
         const item = project[lang];
         return (
-          <section key={project.en.name} className="mb-3 text-[15px] leading-[1.45] text-[#333] last:mb-0">
+          <section key={project.en.name} className="mb-4 text-[15px] leading-[1.45] text-[#333] last:mb-0">
             <header className="flex flex-wrap items-baseline justify-between gap-x-2">
               <h3 className="text-[18px] font-bold text-[#1a1a1a]">
                 {item.name} — {item.service}
