@@ -32,20 +32,18 @@ type ResumeProject = Record<Lang, ProjectIntro> & {
   stack: string;
   links: { kind: keyof typeof resumeCopy.ko.links; url: string }[];
   customers?: string[];
-  privatePRs?: boolean;
   features: (Record<Lang, string> & { prs: ReturnType<typeof pr>[] })[];
 };
 
 export const resumeProjects: ResumeProject[] = [
   {
     year: "2026",
-    stack: "React · React Native · FastAPI · PostgreSQL",
+    stack: "TypeScript · React · React Native · Expo · TanStack Query · FastAPI · SQLAlchemy · PostgreSQL · Redis · FCM",
     links: [
       { kind: "web", url: "https://v2.rooti.work/" },
       { kind: "apple", url: "https://apps.apple.com/kr/app/id6812195678" },
       { kind: "google", url: "https://play.google.com/store/apps/details?id=com.hivits.rooti" },
     ],
-    privatePRs: true,
     customers: [
       "다이소", "KCC", "종근당", "건국대학교병원", "한국정보기술단", "SGA솔루션", "모에즈 코리아", "유즈플레이스",
       "연세올바른재활의학과의원", "비트플래닛", "KPR", "포윈", "산동튼튼정형외과의원", "청주바른기준치과",
@@ -87,12 +85,11 @@ export const resumeProjects: ResumeProject[] = [
   },
   {
     year: "2026",
-    stack: "React · React Native · Expo · FastAPI",
+    stack: "React · React Native · Expo · TanStack Query · React Hook Form · Zod · FastAPI · PostgreSQL · WeasyPrint",
     links: [
       { kind: "web", url: "https://rooti.work/" },
       { kind: "devWeb", url: "https://dev.rooti.work/" },
     ],
-    privatePRs: true,
     ko: {
       name: "루티 관리자 V2",
       service: "기업 담당자용 근로 관리 서비스",
@@ -125,7 +122,7 @@ export const resumeProjects: ResumeProject[] = [
   },
   {
     year: "2026",
-    stack: "Next.js · React Native · NestJS · PostgreSQL · Socket.IO",
+    stack: "Next.js · React Native · Expo · Toss Payments · NestJS · Socket.IO · Zod · Prisma · PostgreSQL · Redis · AWS S3",
     links: [
       { kind: "web", url: "https://hwaso.efface.dev/" },
       { kind: "github", url: "https://github.com/efface-studio/hwaso" },
@@ -162,7 +159,7 @@ export const resumeProjects: ResumeProject[] = [
   },
   {
     year: "2026",
-    stack: "React · TypeScript · Express · Prisma",
+    stack: "TypeScript · React · Vite · Capacitor · Electron · Express · Prisma · PostgreSQL · Server-Sent Events · AWS S3",
     links: [
       { kind: "web", url: "https://nest.hi-vits.com/" },
       { kind: "apple", url: "https://apps.apple.com/kr/app/id6775715605" },
@@ -201,7 +198,7 @@ export const resumeProjects: ResumeProject[] = [
   },
   {
     year: "2024",
-    stack: "Swift · UIKit · Tuist · Firebase Cloud Messaging",
+    stack: "Swift · UIKit · RxSwift · SnapKit · Moya · Kingfisher · Keychain · QRCode · Tuist · Firebase Cloud Messaging",
     links: [
       { kind: "web", url: "https://team-haribo.vercel.app/" },
       { kind: "apple", url: "https://apps.apple.com/kr/app/goms/id6502936560" },
@@ -240,12 +237,11 @@ export const resumeProjects: ResumeProject[] = [
   },
   {
     year: "2026",
-    stack: "React · TypeScript · Fastify · Drizzle · PostgreSQL",
+    stack: "TypeScript · React · Toss Securities API · Lightweight Charts · Vite · Fastify · Drizzle ORM · PostgreSQL · Redis",
     links: [
-      { kind: "restrictedWeb", url: "https://2pick.efface.dev/" },
-      { kind: "privateGithub", url: "https://github.com/efface-studio/2Pick" },
+      { kind: "web", url: "https://2pick.efface.dev/" },
+      { kind: "github", url: "https://github.com/efface-studio/2Pick" },
     ],
-    privatePRs: true,
     ko: {
       name: "2Pick",
       service: "토스증권 API 기반 주식 자동화 서비스",
@@ -283,9 +279,8 @@ export const resumeProjects: ResumeProject[] = [
   },
   {
     year: "2026",
-    stack: "Next.js · TypeScript · NestJS · Prisma · PostgreSQL",
+    stack: "TypeScript · React · Next.js · TanStack Query · NestJS · Prisma · PostgreSQL · sharp · AWS S3 · Kakao AlimTalk",
     links: [{ kind: "shop", url: "https://luckgluck.efface.dev/" }],
-    privatePRs: true,
     ko: {
       name: "Luckgluck",
       service: "말랑이·키링 브랜드 자사몰",
@@ -323,13 +318,12 @@ export const resumeProjects: ResumeProject[] = [
   },
   {
     year: "2026",
-    stack: "React · TypeScript · FastAPI · SQLAlchemy",
+    stack: "React · TypeScript · Toss Payments · Vite · Tailwind CSS · Python · FastAPI · SQLAlchemy · SQLite · Pydantic",
     links: [
       { kind: "brandStore", url: "https://amoriginlab.com/" },
       { kind: "clientRepo", url: `https://github.com/${repositories.amoriginWeb}` },
       { kind: "serverRepo", url: `https://github.com/${repositories.amoriginServer}` },
     ],
-    privatePRs: true,
     ko: {
       name: "주식회사 아모리진랩 (AmoriginLab)",
       service: "공식 홈페이지·쇼핑몰",

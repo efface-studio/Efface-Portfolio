@@ -87,7 +87,6 @@ function ProjectList({ lang, projects, pageNumber, workUrl }: {
                   {t.links[kind]} ↗
                 </a>
               ))}
-              {project.privatePRs && <span className="text-[#545454]">{t.privatePRs}</span>}
             </div>
             <p className="mt-0.5 text-[14px] text-[#0066cc]">{project.stack}</p>
             <ul className="mt-1 list-disc pl-4">
