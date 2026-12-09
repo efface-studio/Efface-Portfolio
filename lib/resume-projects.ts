@@ -14,6 +14,9 @@ const repositories = {
   luckServer: "efface-studio/Luckgluck-Server",
   amoriginWeb: "hivits/AmoriginLab-Client",
   amoriginServer: "hivits/AmoriginLab-Server",
+  sjycWeb: "efface-studio/SJYC-Client",
+  sjycMobile: "efface-studio/SJYC-Mobile",
+  sjycServer: "efface-studio/SJYC-Server",
 };
 
 function pr(key: keyof typeof repositories, number: number) {
@@ -351,6 +354,94 @@ export const resumeProjects: ResumeProject[] = [
         ko: "상품별 반품·교환 신청과 부분 환불을 연동하고 중복 요청에도 재고를 한 번만 복원하도록 구현",
         en: "Handled item returns, exchanges and partial refunds without restocking twice.",
         prs: [pr("amoriginWeb", 44), pr("amoriginServer", 30)],
+      },
+    ],
+  },
+  {
+    year: "2026",
+    stack: "TypeScript · Next.js · React Native · Expo · Expo Camera · TanStack Query · NestJS · Prisma · PostgreSQL",
+    links: [
+      { kind: "web", url: "https://sjyc.efface.dev/" },
+      { kind: "clientRepo", url: `https://github.com/${repositories.sjycWeb}` },
+      { kind: "appCode", url: `https://github.com/${repositories.sjycMobile}/tree/main/src/user` },
+      { kind: "serverRepo", url: `https://github.com/${repositories.sjycServer}` },
+    ],
+    ko: {
+      name: "중구청소년센터 사용자 웹·앱",
+      service: "프로그램 신청·공간 예약",
+      role: "웹·앱·서버 개발",
+      overview: "청소년이 웹과 iOS·Android 앱에서 센터 일정을 살펴보고 프로그램이나 동아리에 참여할 수 있는 서비스입니다.",
+    },
+    en: {
+      name: "Jung-gu Youth Center Member Web & App",
+      service: "Programs and reservations",
+      role: "Web, mobile & backend",
+      overview: "Young people can browse the center’s calendar, apply for programs, reserve rooms and join clubs on the web, iOS and Android.",
+    },
+    features: [
+      {
+        ko: "월간 달력에서 프로그램을 찾아 신청하는 화면을 만들고, 동시 신청 시 정원 초과와 중복 접수를 막는 API 구현",
+        en: "Built a program calendar and application flow. The API prevents duplicate applications and overbooking when members apply at the same time.",
+        prs: [pr("sjycWeb", 24), pr("sjycServer", 8)],
+      },
+      {
+        ko: "공간별로 예약 가능한 날짜와 시간대를 표시하고, 같은 공간에 시간이 겹치는 예약이 들어오면 서버에서 차단",
+        en: "Displayed available time slots for each room and blocked overlapping reservations on the server.",
+        prs: [pr("sjycWeb", 25), pr("sjycServer", 10)],
+      },
+      {
+        ko: "앱에서 내 동아리를 전환해 소식과 회원 명단을 보고, 모집 중인 동아리를 찾아 가입을 신청하는 화면 개발",
+        en: "Built a club switcher for members to read updates and view rosters, plus a directory where they can find and apply to other clubs.",
+        prs: [pr("sjycMobile", 122)],
+      },
+      {
+        ko: "앱으로 현장 QR을 스캔하면 서버가 회원 자격과 출석 장소까지의 거리를 확인해 동아리 출석을 기록하도록 구현",
+        en: "Added QR check-in for club meetings. The server checks membership and distance from the meeting location before recording attendance.",
+        prs: [pr("sjycMobile", 124), pr("sjycServer", 56)],
+      },
+    ],
+  },
+  {
+    year: "2026",
+    stack: "TypeScript · Next.js · React Native · Expo Router · TanStack Query · NestJS · Prisma · PostgreSQL · Redis",
+    links: [
+      { kind: "web", url: "https://sjyc.efface.dev/admin" },
+      { kind: "clientRepo", url: `https://github.com/${repositories.sjycWeb}/tree/main/src/app/admin` },
+      { kind: "appCode", url: `https://github.com/${repositories.sjycMobile}/tree/main/src/admin` },
+      { kind: "serverRepo", url: `https://github.com/${repositories.sjycServer}` },
+    ],
+    ko: {
+      name: "중구청소년센터 관리자 웹·앱",
+      service: "신청 심사·동아리 운영",
+      role: "웹·앱·서버 개발",
+      overview: "센터 직원과 동아리 담당자가 웹과 iOS·Android 앱에서 신청을 심사하고 회원과 출석부를 관리합니다.",
+    },
+    en: {
+      name: "Jung-gu Youth Center Admin Web & App",
+      service: "Applications and club operations",
+      role: "Web, mobile & backend",
+      overview: "Center staff and club managers review applications, manage rosters and take attendance on the web, iOS and Android.",
+    },
+    features: [
+      {
+        ko: "관리자가 프로그램 신청과 공간 예약을 승인하거나 사유를 적어 반려할 수 있도록 처리 화면과 API 개발",
+        en: "Built the review screens and API for approving program applications and room bookings or returning them with a reason.",
+        prs: [pr("sjycMobile", 31), pr("sjycServer", 20)],
+      },
+      {
+        ko: "동아리별 담당자를 지정하고, 담당자가 맡은 동아리의 가입 심사·회원 명단·공지에만 접근하도록 웹과 앱에 권한 적용",
+        en: "Added club manager assignments and scoped access on web and mobile so managers can review applications, edit rosters and post news for their own clubs.",
+        prs: [pr("sjycWeb", 50), pr("sjycMobile", 44)],
+      },
+      {
+        ko: "회차별 출석부에서 출석·지각·결석·공결을 기록하고 회원별 누적 출석률을 확인하는 기능 구현",
+        en: "Built session rosters for present, late, absent and excused marks, with attendance rates for each member.",
+        prs: [pr("sjycMobile", 42), pr("sjycServer", 22)],
+      },
+      {
+        ko: "신청자가 프로그램 요청 사항이나 동아리 가입 동기를 수정하면 이전 내용을 보관하고 관리자 화면에서 변경 이력을 조회하도록 구현",
+        en: "Preserved earlier versions of program requests and club applications so reviewers can see what an applicant changed.",
+        prs: [pr("sjycWeb", 146), pr("sjycServer", 80)],
       },
     ],
   },
