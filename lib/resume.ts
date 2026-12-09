@@ -1,5 +1,33 @@
 import type { SkillGroup } from "./portfolio";
 
+export const resumeCareer = [
+  {
+    domain: "efface.dev",
+    ko: { name: "efface", role: "Founder · CTO", period: "2026 — 운영 중" },
+    en: { name: "efface", role: "Founder · CTO", period: "2026 — Present" },
+  },
+  {
+    domain: "hi-vits.com",
+    ko: { name: "㈜하이비츠", role: "Software Engineer", period: "2026.03 — 재직 중" },
+    en: { name: "Hivits Inc.", role: "Software Engineer", period: "2026.03 — Present" },
+  },
+  {
+    domain: "aliverush.com",
+    ko: { name: "㈜얼라이브러쉬", role: "어플리케이션 · 서비스 기획 (PM)", period: "2025.11 — 2026.01" },
+    en: { name: "Aliverush Inc.", role: "Application & Service Planning (PM)", period: "2025.11 — 2026.01" },
+  },
+  {
+    domain: "uslash.org",
+    ko: { name: "㈔USLASH", role: "공동 설립 · 운영", period: "2024.08 — 2025.06" },
+    en: { name: "USLASH", role: "Co-founder · Operator", period: "2024.08 — 2025.06" },
+  },
+  {
+    domain: "hellogsm.kr",
+    ko: { name: "광주소프트웨어마이스터고", role: "iOS Developer · PM", period: "2023.03 — 2026.02" },
+    en: { name: "Gwangju Software Meister High School", role: "iOS Developer · PM", period: "2023.03 — 2026.02" },
+  },
+];
+
 export const resumeSkills: SkillGroup[] = [
   { label: "Language", items: ["TypeScript", "JavaScript", "Swift", "Python"] },
   { label: "Web", items: ["React", "Next.js", "TanStack Query", "Zustand", "Tailwind CSS", "Vite"] },

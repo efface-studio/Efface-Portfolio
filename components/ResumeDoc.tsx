@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { getContent, type Lang } from "@/lib/content";
-import { resumeCopy, resumeSkills } from "@/lib/resume";
+import { resumeCareer, resumeCopy, resumeSkills } from "@/lib/resume";
 import { resumeProjects } from "@/lib/resume-projects";
-import { DocPage, ResumeHeader, ProfileSections } from "./document-parts";
+import { DocPage, ResumeHeader, SectionHead, SkillSection } from "./document-parts";
 import { linkifyDesc } from "./refs";
 
 const PROJECTS_PER_PAGE = 4;
@@ -129,7 +129,25 @@ export default function ResumeDoc({ lang }: { lang: Lang }) {
       <DocPage className="resume-sheet" n={1} total={PAGE_COUNT} c={c}>
         <div className="resume-profile [--accent:#0066cc] [--accent-soft:#0066cc0d]">
           <ResumeHeader c={c} role={t.role} summary={t.summary} birthLabel={t.birthLabel} />
-          <ProfileSections c={c} skills={resumeSkills} includeAwards={false} />
+          <section id="career" className="mt-4">
+            <SectionHead title={c.ui.careerTitle} label="Career" />
+            <ul className="space-y-3">
+              {resumeCareer.map((entry) => {
+                const { name, role, period } = entry[lang];
+                return (
+                  <li key={entry.domain} className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-0.5">
+                    <h3 className="text-[15px] font-semibold">{name}</h3>
+                    <span className="text-right text-[13px] tabular-nums text-muted">{period}</span>
+                    <p className="text-[14px] text-muted">{role}</p>
+                    <a href={`https://${entry.domain}/`} className="justify-self-end text-[14px] text-muted underline decoration-fg/30 underline-offset-4 hover:text-fg focus-visible:text-fg">
+                      {entry.domain}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+          <SkillSection title={c.ui.stackTitle} skills={resumeSkills} />
         </div>
       </DocPage>
 
