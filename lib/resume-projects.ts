@@ -23,8 +23,8 @@ export const resumeProjects: ResumeProject[] = [
     stack: "React · React Native · FastAPI · PostgreSQL",
     website: "https://v2.rooti.work/",
     customers: [
-      "SGA솔루션", "연세올바른재활의학과의원", "KCC", "비트플래닛", "KISCA", "건국대학교병원",
-      "moez", "유즈플레이스", "KPR", "종근당", "다이소",
+      "다이소", "KCC", "종근당", "건국대학교병원", "KISCA", "SGA솔루션", "Moez", "유즈플레이스",
+      "연세올바른재활의학과의원", "비트플래닛", "KPR",
     ],
     ko: {
       name: "루티 V2",
