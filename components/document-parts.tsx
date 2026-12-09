@@ -65,18 +65,22 @@ function ProfilePortrait({ name, className = "" }: { name: string; className?: s
   );
 }
 
-function ProfileContacts({ c: { profile, ui }, className }: {
+function ProfileContacts({ c: { profile, ui }, className, birthLabel }: {
   c: Content;
   className: string;
+  birthLabel?: string;
 }) {
   const { contact } = profile;
-  const entries: [label: string, value: string, href: string][] = [
+  const entries: [label: string, value: string, href?: string][] = [
     [ui.contactEmail, contact.email, `mailto:${contact.email}`],
     [ui.contactPhone, contact.phone, `tel:${contact.phone.replace(/[^\d+]/g, "")}`],
+  ];
+  if (birthLabel) entries.push([birthLabel, profile.birth]);
+  entries.push(
     ["GitHub", contact.github, contact.githubUrl],
     ["LinkedIn", contact.linkedin, contact.linkedinUrl],
     [ui.contactAppStore, ui.viewAppStore, contact.appStore],
-  ];
+  );
 
   return (
     <dl className={className}>
@@ -86,9 +90,11 @@ function ProfileContacts({ c: { profile, ui }, className }: {
             {label}
           </dt>
           <dd className="text-[12.5px] font-semibold in-[.resume-profile]:text-[14px]">
-            <a href={href} target="_blank" rel="noreferrer" className={href === contact.appStore ? "text-accent" : "text-fg"}>
-              {value}
-            </a>
+            {href ? (
+              <a href={href} target="_blank" rel="noreferrer" className={href === contact.appStore ? "text-accent" : "text-fg"}>
+                {value}
+              </a>
+            ) : value}
           </dd>
         </div>
       ))}
@@ -107,18 +113,12 @@ export function ResumeHeader({ c, role, summary, birthLabel }: {
       <div className="flex items-start justify-between gap-6">
         <div className="min-w-0 flex-1 pt-1">
           <h1 className="text-[36px] font-bold leading-tight tracking-tight">{c.profile.name}</h1>
-          <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-            <p lang="en" className="text-[17px] text-muted">{role}</p>
-            <dl className="flex items-baseline gap-2 text-muted">
-              <dt className="text-[11px] font-bold uppercase tracking-wide">{birthLabel}</dt>
-              <dd className="text-[14px] font-semibold text-fg">{c.profile.birth}</dd>
-            </dl>
-          </div>
+          <p lang="en" className="mt-2 text-[17px] text-muted">{role}</p>
           <p className="mt-3 break-keep text-[15px] leading-[1.7] text-[#333]">{summary}</p>
         </div>
         <ProfilePortrait name={c.profile.name} />
       </div>
-      <ProfileContacts c={c} className="mt-3 grid grid-cols-3 gap-x-4 gap-y-1 border-t border-fg/20 pt-2" />
+      <ProfileContacts c={c} birthLabel={birthLabel} className="mt-3 grid grid-cols-3 gap-x-4 gap-y-1 border-t border-fg/20 pt-2" />
     </header>
   );
 }
