@@ -12,6 +12,8 @@ const repositories = {
   twoPick: "efface-studio/2Pick",
   luckWeb: "efface-studio/Luckgluck-Client",
   luckServer: "efface-studio/Luckgluck-Server",
+  amoriginWeb: "hivits/AmoriginLab-Client",
+  amoriginServer: "hivits/AmoriginLab-Server",
 };
 
 function pr(key: keyof typeof repositories, number: number) {
@@ -294,28 +296,67 @@ export const resumeProjects: ResumeProject[] = [
       name: "Luckgluck",
       service: "Online store for squishy toys and keyrings",
       role: "Web & backend",
-      overview: "A mobile-first shop where customers choose product variants and place orders, with an admin site for catalog and order management.",
+      overview: "A mobile-first shop with product options, checkout and an admin site for catalog and orders.",
     },
     features: [
       {
         ko: "장바구니 API에 옵션별 재고를 담고, 고객이 남은 수량 안에서만 상품을 담도록 구현",
-        en: "Exposed stock per variant in the cart API and limited customer selections to the available quantity.",
+        en: "Used per-variant stock from the cart API to cap order quantities.",
         prs: [pr("luckWeb", 213), pr("luckServer", 174)],
       },
       {
         ko: "업로드한 상품 사진에서 두 크기의 썸네일을 만들고 상품 카드가 화면 크기에 맞는 이미지를 불러오도록 개선",
-        en: "Generated two thumbnail sizes on upload and served responsive images on product cards.",
+        en: "Generated two thumbnail sizes on upload for responsive product cards.",
         prs: [pr("luckServer", 196), pr("luckWeb", 238)],
       },
       {
         ko: "고객이 주문한 상품과 수량을 골라 반품·교환을 직접 신청하고 처리 상태를 확인하는 화면과 API 개발",
-        en: "Built the screens and API for customers to request returns or exchanges by item and track their status.",
+        en: "Built item-level return and exchange requests with status tracking in the UI and API.",
         prs: [pr("luckWeb", 138), pr("luckServer", 113)],
       },
       {
         ko: "주문·입금·배송 상황은 고객에게, 새 주문 접수는 운영자에게 카카오 알림톡으로 발송하도록 연동",
         en: "Integrated Kakao AlimTalk for customer order, payment and shipping updates and new-order alerts for staff.",
         prs: [pr("luckServer", 190)],
+      },
+    ],
+  },
+  {
+    year: "2026",
+    stack: "React · TypeScript · FastAPI · SQLAlchemy",
+    links: [
+      { kind: "brandStore", url: "https://amoriginlab.com/" },
+      { kind: "clientRepo", url: `https://github.com/${repositories.amoriginWeb}` },
+      { kind: "serverRepo", url: `https://github.com/${repositories.amoriginServer}` },
+    ],
+    privatePRs: true,
+    ko: {
+      name: "주식회사 아모리진랩 (AmoriginLab)",
+      service: "공식 홈페이지·쇼핑몰",
+      role: "웹·서버 개발",
+      overview: "수면과 스트레스를 연구하는 아모리진랩의 연구 자료를 살펴보고 웰니스 제품을 구매하는 사이트입니다.",
+    },
+    en: {
+      name: "AmoriginLab",
+      service: "Company website and online store",
+      role: "Web & backend",
+      overview: "Visitors can explore the company’s sleep and stress research and shop for wellness products.",
+    },
+    features: [
+      {
+        ko: "운영자가 3개 언어의 홈 문구와 섹션 순서를 편집하고 PC·모바일 화면을 미리 보는 기능 개발",
+        en: "Built a three-language homepage editor with desktop and mobile previews.",
+        prs: [pr("amoriginWeb", 54), pr("amoriginServer", 35)],
+      },
+      {
+        ko: "회원 쿠폰함과 주문서를 연결하고 결제 실패·만료 시 예약된 쿠폰을 복구하도록 구현",
+        en: "Applied coupons at checkout and restored them if payment failed or expired.",
+        prs: [pr("amoriginWeb", 38), pr("amoriginServer", 28)],
+      },
+      {
+        ko: "상품별 반품·교환 신청과 부분 환불을 연동하고 중복 요청에도 재고를 한 번만 복원하도록 구현",
+        en: "Handled item returns, exchanges and partial refunds without restocking twice.",
+        prs: [pr("amoriginWeb", 44), pr("amoriginServer", 30)],
       },
     ],
   },
