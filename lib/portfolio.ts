@@ -23,8 +23,6 @@ export const profile = {
 };
 
 export type CareerItem = {
-  kind: "experience" | "education";
-  detail?: string;
   company: string;
   role: string;
   period: string;
@@ -33,36 +31,28 @@ export type CareerItem = {
 
 export const career: CareerItem[] = [
   {
-    kind: "experience",
     company: "efface",
-    detail: "웹 제작 스튜디오를 운영하며 고객사의 웹사이트와 사내 관리 도구를 기획하고 디자인·개발·배포를 맡습니다.",
     role: "대표 · 기획 · 디자인 · 개발",
     period: "2026 — 운영 중",
     badge: "운영 중",
   },
   {
-    kind: "experience",
     company: "(주) 하이비츠",
-    detail: "사내 업무 플랫폼 HiNest를 단독으로 설계하고 개발했습니다. 근태·휴가 신청과 전자결재를 한곳에 모아 운영합니다.",
     role: "iOS Developer · Frontend Developer",
     period: "2026.03 — 재직 중",
     badge: "재직 중",
   },
   {
-    kind: "experience",
     company: "(주) 얼라이브러쉬",
     role: "어플리케이션 · 서비스 기획 (PM)",
     period: "2025.11 — 2026.01",
   },
   {
-    kind: "experience",
     company: "USLASH",
-    detail: "비영리 단체를 공동 설립하고 U/CON25를 운영했습니다. 110명이 참가했고 만족도는 4.9점이었습니다.",
     role: "공동 설립 · 운영",
     period: "2024.08 — 2025.06",
   },
   {
-    kind: "education",
     company: "광주소프트웨어마이스터고",
     role: "iOS Developer · PM",
     period: "2023.03 — 2026.02",

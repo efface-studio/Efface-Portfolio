@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Project, TroubleCase, FeatureGroup } from "@/lib/portfolio";
 import { getContent, type Content, type Lang } from "@/lib/content";
-import { DocPage, Entry, ProfileHeader, SectionHead, SkillSection } from "./document-parts";
+import { DocPage, Entry, ProfileHeader, SectionHead, ProfileSections } from "./document-parts";
 import { CodeBlock } from "@/components/CodeBlock";
 import { linkifyDesc, linkifyRefs, highlightMetrics } from "@/components/refs";
 import ImageZoom from "@/components/ImageZoom";
@@ -178,7 +178,7 @@ function TroubleCaseBlock({ tc, c }: { tc: TroubleCase; c: Content }) {
 /* ----------------------------- pages ----------------------------- */
 
 function CoverPage({ c }: { c: Content }) {
-  const { profile, career, awards, ui } = c;
+  const { profile } = c;
   return (
     <DocPage n={1} total={TOTAL} c={c}>
       <ProfileHeader
@@ -188,50 +188,7 @@ function CoverPage({ c }: { c: Content }) {
         summary={profile.summary}
       />
 
-      <section className="mt-4">
-        <SectionHead title={ui.careerTitle} label="Career" />
-        <div className="space-y-2">
-          {career.map((ci) => (
-            <Entry key={ci.company} meta={ci.period}>
-              <h3 className="text-[12.5px] font-bold">
-                {ci.company}
-                {ci.badge ? (
-                  <span className="ml-2 rounded-full bg-accent-soft px-2 py-[2px] text-[8px] font-bold text-accent">
-                    {ci.badge}
-                  </span>
-                ) : null}
-              </h3>
-              <p className="mt-0.5 text-[10.5px] text-muted">{ci.role}</p>
-            </Entry>
-          ))}
-        </div>
-      </section>
-
-      <SkillSection c={c} />
-
-      <section className="mt-4">
-        <SectionHead title={ui.awardsTitle} label="Awards" />
-        <div className="space-y-1.5">
-          {awards.map((a) => (
-            <Entry key={a.title} meta={a.date}>
-              <h4 className="text-[12px] font-bold">
-                {a.title}
-                <span className="ml-2 text-[9px] font-bold text-accent">
-                  {a.rank}
-                </span>
-              </h4>
-              <p className="mt-0.5 text-[10px] leading-[1.6] text-muted">
-                {a.project ? (
-                  <span className="font-semibold text-fg">
-                    {a.project}{" — "}
-                  </span>
-                ) : null}
-                {a.desc}
-              </p>
-            </Entry>
-          ))}
-        </div>
-      </section>
+      <ProfileSections c={c} />
     </DocPage>
   );
 }

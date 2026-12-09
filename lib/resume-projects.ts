@@ -1,0 +1,66 @@
+// Short project descriptions for the résumé. Each link points to the author's implementation.
+export const resumeProjects = [
+  {
+    year: "2026",
+    stack: "React Native · Expo · Socket.IO",
+    pr: "https://github.com/efface-studio/hwaso/pull/53",
+    ko: {
+      name: "화소",
+      service: "미술품·골동품 거래 및 실시간 경매",
+      role: "모바일 앱 개발",
+      overview: "미술품과 골동품을 사고파는 장터입니다. 구매자는 앱에서 작품별 현재가와 남은 시간을 확인하고 입찰할 수 있습니다.",
+      contribution: "모바일 경매 화면과 입찰 기능을 구현했습니다. 앱을 잠시 나갔다 돌아와도 서버에서 최신 가격과 종료 시각을 다시 받아 경매를 이어갈 수 있게 했습니다.",
+      link: "모바일 실시간 경매 구현",
+    },
+    en: {
+      name: "Hwaso",
+      service: "Art and antiques marketplace",
+      role: "Mobile app developer",
+      overview: "Collectors buy and sell art and antiques through live auctions. Bidders can see the current price and time remaining for each piece in the app.",
+      contribution: "I built the mobile auction screen and bidding flow. When a bidder returns to the app, it syncs the price and closing time with the server before they continue.",
+      link: "Mobile live auction implementation",
+    },
+  },
+  {
+    year: "2026",
+    stack: "React · TypeScript · Express · Prisma",
+    pr: "https://github.com/efface-studio/HiNest/pull/1090",
+    ko: {
+      name: "HiNest",
+      service: "하이비츠 사내 업무 플랫폼",
+      role: "기획 · 디자인 · 개발 · 운영",
+      overview: "흩어져 있던 공지, 일정, 근태 기록과 전자결재를 한곳에 모은 사내 서비스입니다.",
+      contribution: "기획과 디자인부터 프론트엔드·서버 개발과 운영까지 혼자 맡았습니다. 직원이 근태 화면에서 추가근무 신청 내역을 바로 PDF로 내려받을 수 있게 했습니다.",
+      link: "추가근무 신청서 PDF 구현",
+    },
+    en: {
+      name: "HiNest",
+      service: "Internal workplace platform for Hivits",
+      role: "Product design, development and operations",
+      overview: "HiNest brings company announcements, calendars, attendance records and approvals into one workspace.",
+      contribution: "I planned, designed, built and ran the platform myself, including the frontend and backend. Employees can download their overtime requests as PDFs from the attendance screen.",
+      link: "Overtime request PDF implementation",
+    },
+  },
+  {
+    year: "2024",
+    stack: "Swift · UIKit · MVVM · Tuist",
+    pr: "https://github.com/team-haribo/GOMS-iOS-V2/pull/275",
+    ko: {
+      name: "GOMS",
+      service: "기숙사 외출 관리 앱",
+      role: "PM/PO · iOS 개발",
+      overview: "광주소프트웨어마이스터고 학생회가 수기로 기록하던 외출·복귀를 QR 스캔으로 바꾼 서비스입니다.",
+      contribution: "팀의 기획을 이끌고 iOS 앱의 QR 스캔과 생성 기능을 개발했습니다. 카메라가 같은 코드를 연속으로 읽어도 한 번만 처리하도록 고쳤고, v1.0.0부터 v1.5.0까지 App Store 배포를 맡았습니다.",
+      link: "QR 중복 스캔 방지",
+    },
+    en: {
+      name: "GOMS",
+      service: "Dormitory check-out app",
+      role: "Product manager and iOS developer",
+      overview: "Students at Gwangju Software Meister High School scan a QR code when they leave or return to the dormitory, replacing the student council’s handwritten log.",
+      contribution: "I led product planning and built QR scanning and generation for iOS. I made the camera process repeated reads of a code only once and managed App Store releases from v1.0.0 to v1.5.0.",
+      link: "Preventing duplicate QR scans",
+    },
+  },
+];

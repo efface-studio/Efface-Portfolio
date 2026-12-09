@@ -36,36 +36,28 @@ export const profile = {
 
 export const career: CareerItem[] = [
   {
-    kind: "experience",
     company: "efface",
-    detail: "Run a web studio and take client websites and internal tools from planning and design through development and deployment.",
     role: "Founder · Planning · Design · Development",
     period: "2026 — Present",
     badge: "Ongoing",
   },
   {
-    kind: "experience",
     company: "Hivits Inc.",
-    detail: "Designed and built HiNest, the company’s internal workplace platform. I maintain its attendance, leave and expense approval workflows.",
     role: "iOS Developer · Frontend Developer",
     period: "2026.03 — Present",
     badge: "Current",
   },
   {
-    kind: "experience",
     company: "Alivebrush Inc.",
     role: "Application & Service Planning (PM)",
     period: "2025.11 — 2026.01",
   },
   {
-    kind: "experience",
     company: "USLASH",
-    detail: "Co-founded the nonprofit and organized U/CON25, a conference with 110 attendees and a satisfaction rating of 4.9.",
     role: "Co-founder · Operator",
     period: "2024.08 — 2025.06",
   },
   {
-    kind: "education",
     company: "Gwangju Software Meister High School",
     role: "iOS Developer · PM",
     period: "2023.03 — 2026.02",

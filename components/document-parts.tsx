@@ -147,24 +147,69 @@ export function ProfileHeader({
   );
 }
 
-export function SkillSection({ c: { skillGroups, ui } }: { c: Content }) {
+export function ProfileSections({ c: { career, skillGroups, awards, ui } }: { c: Content }) {
   return (
-    <section className="mt-4">
-      <SectionHead title={ui.stackTitle} label="Stack" />
-      <div className="space-y-2">
-        {skillGroups.map((g) => (
-          <Entry key={g.label} meta={g.label}>
-            <p className="text-[10.5px] leading-[1.7]">
-              {g.items.map((it, i) => (
-                <span key={it}>
-                  {i > 0 && <span className="text-dim"> · </span>}
-                  <span className="text-fg">{it}</span>
+    <>
+      <section className="mt-4">
+        <SectionHead title={ui.careerTitle} label="Career" />
+        <div className="space-y-2">
+          {career.map((ci) => (
+            <Entry key={ci.company} meta={ci.period}>
+              <h3 className="text-[12.5px] font-bold">
+                {ci.company}
+                {ci.badge ? (
+                  <span className="ml-2 rounded-full bg-accent-soft px-2 py-[2px] text-[8px] font-bold text-accent">
+                    {ci.badge}
+                  </span>
+                ) : null}
+              </h3>
+              <p className="mt-0.5 text-[10.5px] text-muted">{ci.role}</p>
+            </Entry>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-4">
+        <SectionHead title={ui.stackTitle} label="Stack" />
+        <div className="space-y-2">
+          {skillGroups.map((g) => (
+            <Entry key={g.label} meta={g.label}>
+              <p className="text-[10.5px] leading-[1.7]">
+                {g.items.map((it, i) => (
+                  <span key={it}>
+                    {i > 0 && <span className="text-dim"> · </span>}
+                    <span className="text-fg">{it}</span>
+                  </span>
+                ))}
+              </p>
+            </Entry>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-4">
+        <SectionHead title={ui.awardsTitle} label="Awards" />
+        <div className="space-y-1.5">
+          {awards.map((a) => (
+            <Entry key={a.title} meta={a.date}>
+              <h4 className="text-[12px] font-bold">
+                {a.title}
+                <span className="ml-2 text-[9px] font-bold text-accent">
+                  {a.rank}
                 </span>
-              ))}
-            </p>
-          </Entry>
-        ))}
-      </div>
-    </section>
+              </h4>
+              <p className="mt-0.5 text-[10px] leading-[1.6] text-muted">
+                {a.project ? (
+                  <span className="font-semibold text-fg">
+                    {a.project}{" — "}
+                  </span>
+                ) : null}
+                {a.desc}
+              </p>
+            </Entry>
+          ))}
+        </div>
+      </section>
+    </>
   );
 }
