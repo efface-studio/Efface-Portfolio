@@ -47,7 +47,6 @@ export const resumeCopy = {
     summary: "중증장애인 구직자와 기업을 연결하는 루티의 웹·앱과 서버를 개발했습니다. 다이소, KCC 등은 채용 후에도 루티에서 근로자의 출퇴근 기록과 근로일지를 확인합니다. 하이비츠의 사내 근태·전자결재 플랫폼 HiNest를 기획·개발했고, AWS 배포와 인프라 운영도 직접 맡고 있습니다. 미술품 경매 서비스 화소에서는 낙찰자가 대금을 결제하는 흐름을 설계하고 Toss Payments를 연동했습니다.",
     asideIntro: "풀스택 개발자로서 이력서를 읽는 화면부터 열람 권한을 확인하는 서버까지 직접 만들고 싶었습니다.",
     projects: "주요 프로젝트",
-    work: "efface 프로젝트 목록",
     continued: "프로젝트 계속",
     links: {
       web: "웹",
@@ -71,7 +70,6 @@ export const resumeCopy = {
     summary: "I developed the web app, mobile app and backend for Rooti, which connects job seekers with severe disabilities to employers. Companies including Daiso and KCC use Rooti to track attendance and review work logs after hiring. At Hivits, I designed and built HiNest for staff attendance and approvals. I manage its AWS deployments and infrastructure. For Hwaso, an art auction service, I designed the checkout flow for winning bidders and integrated Toss Payments.",
     asideIntro: "As a full-stack developer, I wanted to build both the page you read and the server that controls access to it.",
     projects: "Selected projects",
-    work: "More projects at efface",
     continued: "Projects continued",
     links: {
       web: "Website",

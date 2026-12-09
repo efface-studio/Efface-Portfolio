@@ -45,25 +45,19 @@ function RecordLink({ href, children }: { href: string; children: ReactNode }) {
   return <a href={href} className="underline underline-offset-2">{children} ↗</a>;
 }
 
-function ProjectList({ lang, projects, pageNumber, workUrl }: {
+function ProjectList({ lang, projects, pageNumber }: {
   lang: Lang;
   projects: typeof resumeProjects;
   pageNumber: number;
-  workUrl: string;
 }) {
   const t = resumeCopy[lang];
   const continued = pageNumber > 1;
   const id = continued ? `projects-${pageNumber}` : "projects";
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="break-keep">
-      <header className="mb-3 flex items-baseline justify-between gap-4 border-b border-[#ccc] pb-1.5">
-        <h2 id={`${id}-title`} aria-label={continued ? t.continued : t.projects} lang="en" className="text-[20px] font-bold tracking-[0.08em] uppercase">
-          {continued ? "Projects (continued)" : "Projects"}
-        </h2>
-        <a href={workUrl} className="text-[13px] text-[#0066cc] hover:underline">
-          {t.work} ↗
-        </a>
-      </header>
+      <h2 id={`${id}-title`} aria-label={continued ? t.continued : t.projects} lang="en" className="mb-3 border-b border-[#ccc] pb-1.5 text-[20px] font-bold tracking-[0.08em] uppercase">
+        {continued ? "Projects (continued)" : "Projects"}
+      </h2>
 
       {projects.map((project) => {
         const item = project[lang];
@@ -156,7 +150,7 @@ export default function ResumeDoc({ lang }: { lang: Lang }) {
 
       {projectPages.map((projects, index) => (
         <DocPage key={projects[0].en.name} className="resume-sheet" n={index + 2} total={PAGE_COUNT} c={c}>
-          <ProjectList lang={lang} projects={projects} pageNumber={index + 1} workUrl={c.studio.fullUrl + "/#work"} />
+          <ProjectList lang={lang} projects={projects} pageNumber={index + 1} />
         </DocPage>
       ))}
 
