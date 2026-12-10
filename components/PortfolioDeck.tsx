@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import type { FeatureGroup, Project, TroubleCase } from "@/lib/portfolio";
 import { getContent, type Content, type Lang } from "@/lib/content";
+import { studioWork } from "@/lib/portfolio-work";
 import { ChipRow, Meta } from "@/components/primitives";
 import { CodeBlock } from "@/components/CodeBlock";
 import ImageZoom from "@/components/ImageZoom";
@@ -40,7 +41,7 @@ function ProjectTitle({ p }: { p: Project }) {
   );
 }
 
-function ProjectLinks({ p }: { p: Project }) {
+function ProjectLinks({ p }: { p: Pick<Project, "links"> }) {
   if (p.links.length === 0) return null;
   return (
     <div className="flex flex-wrap gap-x-4 gap-y-1">
@@ -82,7 +83,7 @@ function CoverSlide({
   projects,
 }: {
   c: Content;
-  projects: { p: Project; first: number }[];
+  projects: { name: string; tagline: string; first: number; detail?: string }[];
 }) {
   const { profile, ui } = c;
   return (
@@ -115,9 +116,9 @@ function CoverSlide({
         <nav aria-label={ui.pfIndexTitle} className="border-l border-line pl-10">
           <ColLabel>{ui.pfIndexTitle}</ColLabel>
           <ol className="mt-3">
-            {projects.map(({ p, first }, i) => (
+            {projects.map(({ name, tagline, first, detail }, i) => (
               <li
-                key={p.name}
+                key={name}
                 className={`py-4 ${i > 0 ? "border-t border-line" : ""}`}
               >
                 <div className="flex items-baseline justify-between gap-3">
@@ -129,12 +130,10 @@ function CoverSlide({
                   </Meta>
                 </div>
                 <h3 className="mt-1.5 text-[20px] font-extrabold tracking-tight">
-                  {p.name}
+                  {name}
                 </h3>
-                <p className="mt-0.5 text-[11px] text-muted">{p.tagline}</p>
-                <p className="mt-1.5 text-[9.5px] text-dim">
-                  {p.role} · {p.period}
-                </p>
+                <p className="mt-0.5 text-[11px] text-muted">{tagline}</p>
+                {detail && <p className="mt-1.5 text-[9.5px] text-dim">{detail}</p>}
               </li>
             ))}
           </ol>
@@ -393,6 +392,90 @@ function ScreensSlide({
   );
 }
 
+function HwasoSlide({ n, total, c }: SlideProps) {
+  const en = c.lang === "en";
+  return (
+    <Slide n={n} total={total} label={`Project 03 · ${c.ui.pfOverview}`} title={en ? "Hwaso — Live Auctions" : "화소 — 실시간 경매"} c={c}>
+      <div className="grid min-h-0 flex-1 grid-cols-[1fr_1.15fr] gap-10">
+        <div className="flex flex-col">
+          <h3 className="text-[26px] font-extrabold leading-none tracking-[-0.03em]">
+            {en ? "Hwaso" : "화소(畫所)"}
+          </h3>
+          <p className="mt-1.5 text-[11px] text-muted">efface · Web / iOS / Android</p>
+          <p className="mt-5 text-[13px] leading-[1.75] text-muted">
+            {en
+              ? "A marketplace for art and antiques with live auctions. The Next.js web app, Expo mobile app, and NestJS API share a monorepo."
+              : "미술품과 골동품을 거래하고 실시간으로 입찰하는 플랫폼입니다. Next.js 웹, Expo 앱, NestJS API를 하나의 모노레포에서 관리합니다."}
+          </p>
+          <div className="mt-6 border-t border-line pt-4">
+            <ColLabel>{en ? "Auction design" : "경매 설계"}</ColLabel>
+            <div className="mt-2">
+              <DashList
+                size="text-[12px]"
+                items={en
+                  ? ["The auction state machine defines when bids can be accepted and when the auction can close.", "Concurrent bids and deadline extensions are covered alongside the closing worker and client timer."]
+                  : ["경매 상태 머신에 입찰을 받을 수 있는 시점과 경매를 종료할 수 있는 시점을 정의했습니다.", "동시 입찰, 마감 연장, 종료 워커, 화면 타이머를 설계 문서에 정리했습니다."]}
+              />
+            </div>
+          </div>
+          <div className="mt-auto space-y-3 pt-4">
+            <ChipRow items={["Next.js", "Expo", "NestJS", "PostgreSQL"]} />
+            <ProjectLinks p={{ links: [
+              { label: en ? "Website" : "서비스", url: "https://hwaso.efface.dev/" },
+              { label: "GitHub", url: "https://github.com/efface-studio/hwaso" },
+              { label: en ? "Auction design" : "경매 설계 문서", url: "https://github.com/efface-studio/hwaso/blob/main/docs/AUCTION.md" },
+            ] }} />
+          </div>
+        </div>
+        <div className="flex items-center justify-center gap-4">
+          <ImageZoom src="/portfolio-work/hwaso.webp" className="h-[108mm] w-auto rounded-xl border border-line" />
+          <ImageZoom src="/portfolio-work/hwaso-2.webp" className="h-[108mm] w-auto rounded-xl border border-line" />
+        </div>
+      </div>
+    </Slide>
+  );
+}
+
+function StudioSlides({ n, total, c }: SlideProps) {
+  const en = c.lang === "en";
+  return (
+    <>
+      <Slide n={n} total={total} label="efface" title={en ? "Selected Products" : "efface 주요 제품"} c={c}>
+        <div className="grid flex-1 grid-cols-3 gap-8">
+          {studioWork.slice(0, 3).map((work) => (
+            <article key={work.id} className="flex min-w-0 flex-col">
+              <div className="flex h-[110mm] items-center justify-center bg-surface py-4">
+                <ImageZoom src={`/portfolio-work/${work.id}.webp`} className="h-full w-auto max-w-full rounded-lg border border-line object-contain" />
+              </div>
+              <div className="mt-4">
+                <ColLabel>{work.platform}</ColLabel>
+                <h3 className="mt-1 text-[20px] font-extrabold tracking-tight">
+                  <a href={work.url} className="hover:text-accent">{work.name}</a>
+                </h3>
+                <p className="mt-1 text-[12px] leading-relaxed text-muted">{work.description[c.lang]}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </Slide>
+      <Slide n={n + 1} total={total} label="efface" title={en ? "Web Projects & Design System" : "웹 프로젝트와 디자인 시스템"} c={c}>
+        <div className="divide-y divide-line">
+          {studioWork.slice(3).map((work) => (
+            <div key={work.id} className="grid min-h-[78px] grid-cols-[40mm_66mm_1fr] items-center gap-4 py-2">
+              <ColLabel>{work.platform}</ColLabel>
+              <h3 className="flex items-center gap-3 text-[16px] font-bold tracking-tight">
+                {work.image && <img src={`/portfolio-work/${work.id}.webp`} alt="" className="size-8 rounded-md border border-line" />}
+                <a href={work.url} className="hover:text-accent">{work.name}</a>
+              </h3>
+              <p className="text-[12px] leading-relaxed text-muted">{work.description[c.lang]}</p>
+            </div>
+          ))}
+        </div>
+      </Slide>
+    </>
+  );
+}
+
 function ClosingSlide({ n, total, c }: SlideProps) {
   const { profile, ui } = c;
   const contacts = [
@@ -448,21 +531,25 @@ export default function PortfolioDeck({ lang }: { lang: Lang }) {
   const { hinestFeatures, hinestCases, gomsCases, ui } = c;
 
   // Page numbers: cover · HiNest (overview, features, cases) ·
-  // GOMS (overview, screens, cases) · closing.
+  // GOMS (overview, screens, cases) · Hwaso · efface (2 pages) · closing.
   const hinestStart = 2;
   const featStart = hinestStart + 1;
   const hinestCaseStart = featStart + hinestFeatures.length;
   const gomsStart = hinestCaseStart + hinestCases.length;
   const gomsCaseStart = gomsStart + 2;
-  const total = gomsCaseStart + gomsCases.length;
+  const hwasoStart = gomsCaseStart + gomsCases.length;
+  const studioStart = hwasoStart + 1;
+  const total = studioStart + 2;
 
   return (
     <div className="print-stack flex flex-col items-center gap-10">
       <CoverSlide
         c={c}
         projects={[
-          { p: hinest, first: hinestStart },
-          { p: goms, first: gomsStart },
+          { name: hinest.name, tagline: hinest.tagline, detail: `${hinest.role} · ${hinest.period}`, first: hinestStart },
+          { name: goms.name, tagline: goms.tagline, detail: `${goms.role} · ${goms.period}`, first: gomsStart },
+          { name: lang === "en" ? "Hwaso" : "화소(畫所)", tagline: lang === "en" ? "Art marketplace and live auctions" : "미술품 거래와 실시간 경매", first: hwasoStart },
+          { name: "efface", tagline: lang === "en" ? "Products and client projects" : "제품 및 협업 프로젝트", first: studioStart },
         ]}
       />
 
@@ -518,6 +605,8 @@ export default function PortfolioDeck({ lang }: { lang: Lang }) {
         />
       ))}
 
+      <HwasoSlide n={hwasoStart} total={total} c={c} />
+      <StudioSlides n={studioStart} total={total} c={c} />
       <ClosingSlide n={total} total={total} c={c} />
     </div>
   );

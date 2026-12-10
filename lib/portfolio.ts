@@ -55,7 +55,7 @@ export const career: CareerItem[] = [
   {
     company: "광주소프트웨어마이스터고",
     role: "iOS Developer · PM",
-    period: "2023.03 — 2026.02",
+    period: "2023.03 — 2026.01",
   },
 ];
 
@@ -467,11 +467,19 @@ const pending = candidates.filter((a) => a.steps[0]?.reviewerId === me).length;`
   },
 ];
 
+export type RelatedLink = { href: string; label: string };
+
+export const washerArticle: RelatedLink = {
+  href: "https://www.etnews.com/20251003000080",
+  label: "전자신문 · Washer 소개 기사",
+};
+
 export type Award = {
   title: string;
   rank: string;
   date: string;
   project?: string;
+  relatedLinks?: RelatedLink[];
   desc: string;
 };
 
@@ -517,7 +525,7 @@ export type Activity = {
   name: string;
   role: string;
   period: string;
-  link: string;
+  links: string[];
   desc: string;
   descLinks?: { term: string; url: string }[];
 };
@@ -528,7 +536,7 @@ export const activities: Activity[] = [
     name: "USLASH",
     role: "공동 설립 · 운영",
     period: "2024.08 — 2025.06",
-    link: "uslash.org",
+    links: ["uslash.org"],
     desc: "미래의 IT 인재와 창업가를 지원하기 위해 설립한 비영리 법인 단체. U/CON25 컨퍼런스(참여자 110명·만족도 4.9), U/THON25 해커톤, 패스트파이브 정기 밋업 등을 주최·운영했습니다.",
     descLinks: [
       { term: "U/CON25", url: "https://www.uslash.org/projects/ucon25" },
@@ -540,7 +548,7 @@ export const activities: Activity[] = [
     name: "Team Haribo",
     role: "팀 리더",
     period: "2024.01 — 운영 중",
-    link: "team-haribo.vercel.app",
+    links: ["team-haribo.vercel.app"],
     desc: "GOMS를 기획·개발·운영하는 개발팀 ‘Team Haribo’를 팀 리더로 이끌었습니다. iOS·Android·Backend·Design 10인 규모 팀의 일정과 협업을 조율하며 서비스 출시와 운영을 주도했습니다.",
   },
   {
@@ -548,7 +556,7 @@ export const activities: Activity[] = [
     name: "Mindway — 전공 동아리 부장",
     role: "부장 · iOS · PM",
     period: "2023.10 — 2025.03",
-    link: "github.com/Team-MindWay",
+    links: ["github.com/Team-MindWay"],
     desc: "30명 이상 규모의 전공 동아리를 부장으로 이끌며 팀 규모를 200% 확대했습니다. 매주 QA로 서비스 품질을 개선하고 자율적인 협업 문화를 정착시켰습니다.",
   },
   {
@@ -556,7 +564,7 @@ export const activities: Activity[] = [
     name: "학교기업 — 교육청 외주 동아리",
     role: "iOS Developer",
     period: "2024.06 — 2025.05",
-    link: "github.com/school-of-company",
+    links: ["schoolofcompany.com"],
     desc: "광주광역시 교육청의 외주로 운영되는 학교 내부 스타트업 동아리. 박람회 사전 등록 서비스 ‘Expo’를 개발·운영하며 실무 수준의 프로젝트를 경험했습니다.",
   },
 ];
@@ -565,52 +573,80 @@ export type Showcase = {
   name: string;
   role: string;
   date: string;
-  place: string;
+  place?: string;
   desc?: string;
+  relatedLinks?: RelatedLink[];
 };
 
 export const showcases: Showcase[] = [
   {
-    name: "2025 AI Expo",
-    role: "GOMS 부스 운영 · 발표",
-    date: "2025.05",
+    name: "AWS Summit Seoul 2026",
+    role: "컨퍼런스 참가",
+    date: "2026.05",
     place: "서울 코엑스",
-    desc: "PM·iOS Leader로서 교내 최대 규모 앱 프로젝트 ‘GOMS’를 발표하고, 현장에서 받은 피드백으로 서비스 문제점을 개선했습니다.",
+    desc: "AI 에이전트가 도구를 호출하고 그 결과를 바탕으로 다음 작업을 이어 가도록 돕는 하네스의 역할을 배웠습니다.",
+  },
+  {
+    name: "U/THON25",
+    role: "해커톤 기획",
+    relatedLinks: [
+      { href: "https://www.etnews.com/20250804000234", label: "전자신문 · U/THON25 행사 기사" },
+      { href: "https://www.unicornfactory.co.kr/article/2025082016045238899", label: "유니콘팩토리 · U/THON25 행사 기사" },
+    ],
+    date: "2025.07",
+    desc: "고등학생이 개발·디자인·기획을 나눠 맡고 24시간 안에 아이디어를 시제품으로 만드는 해커톤을 기획했습니다. 학생 80명이 14개 팀으로 참여했습니다.",
   },
   {
     name: "DevFest",
-    role: "Washer 부스 운영",
+    role: "Washer 부스 운영 · 전교생 대상",
+    relatedLinks: [washerArticle],
     date: "2025.07",
-    place: "교내",
-    desc: "삼성 SmartThings를 활용한 기숙사 세탁기·건조기 관리·예약 서비스 ‘Washer’를 PM·iOS 개발로 직접 만들어, 교내 개발 콘테스트에서 25개 팀 중 최우수상(1위)을 수상했습니다.",
+    desc: "기숙사 세탁기와 건조기를 앱에서 예약할 수 있도록 Washer를 기획하고 iOS 앱을 개발했습니다. 전교생을 대상으로 예약 기능을 시연했고, 팀은 교내 개발대회에서 25개 팀 중 1위를 차지했습니다.",
+  },
+  {
+    name: "2025 AI Expo",
+    role: "GOMS 부스 운영 · 발표",
+    relatedLinks: [
+      { href: "https://www.etnews.com/20250509000120", label: "전자신문 · AI Expo 개최 기사" },
+      { href: "https://press.kgnews.net/newsRead.php?no=1010697", label: "광교신문 · AI Expo 보도자료" },
+    ],
+    date: "2025.05",
+    place: "서울 코엑스",
+    desc: "GOMS의 PM 겸 iOS 개발 리드로서 학생회가 수기로 관리하던 기숙사 외출 기록을 QR코드 방식으로 전환한 과정을 발표했습니다. 부스에서 들은 관람객 의견을 서비스 개선에 반영했습니다.",
+  },
+  {
+    name: "U/CON25",
+    role: "컨퍼런스 기획 · 운영",
+    date: "2025.01",
+    desc: "IT와 창업에 관심 있는 청소년·청년을 위한 컨퍼런스를 기획하고 행사 당일 현장 운영을 맡았습니다. 100여 명이 참여했고, 참가자 만족도는 4.9점이었습니다.",
   },
   {
     name: "2024 Softwave",
     role: "Expo 부스 운영",
+    relatedLinks: [
+      { href: "https://www.inews24.com/view/1791989", label: "아이뉴스24 · 학교기업 부스 기사" },
+      { href: "https://www.namdonews.com/news/articleView.html?idxno=801525", label: "남도일보 · 학교기업 부스 기사" },
+    ],
     date: "2024.12",
     place: "서울 코엑스",
-    desc: "교육청 외주 프로젝트 ‘Expo’의 부스를 운영하며 방문자 피드백으로 서비스 문제점을 진단하고 개선해 나갔습니다.",
-  },
-  {
-    name: "2023 Softwave",
-    role: "소프트웨어 축전 참여",
-    date: "2023.12",
-    place: "서울 코엑스",
-    desc: "국내 최대 규모 소프트웨어 축전에 참여해 타 소프트웨어마이스터고 학생과 스타트업의 서비스를 관람하고 현업 개발자와 네트워킹했습니다.",
+    desc: "광주시교육청 의뢰로 개발에 참여한 박람회 사전 등록 서비스 Expo를 부스에서 소개했습니다. 방문객에게 등록 과정에서 겪은 불편을 듣고 서비스를 개선했습니다.",
   },
   {
     name: "2023 KWDC",
     role: "Apple 컨퍼런스 참여",
     date: "2023.07",
     place: "서울 코엑스",
-    desc: "국내 Apple 개발자 커뮤니티 컨퍼런스에 참여해 Swift·iOS 최신 기술 세션과 현업 개발자들의 발표를 들으며 플랫폼 트렌드를 접했습니다.",
+    desc: "현업 iOS 개발자들의 발표를 들으며 Swift의 새 기능을 실제 앱에 적용한 사례를 살펴봤습니다.",
   },
   {
     name: "사이버 가디언즈",
     role: "정보보안 교육 프로그램 이수",
+    relatedLinks: [
+      { href: "https://www.youtube.com/watch?v=sZY-JpjG5HY", label: "유튜브 · 사이버가디언즈 교육 영상" },
+    ],
     date: "2023",
     place: "한국인터넷진흥원(KISA)",
-    desc: "한국인터넷진흥원(KISA)이 주관한 정보보안 교육 프로그램으로, 기본 개념부터 네트워크 보안·시스템 취약점 분석·모의 해킹까지 다루는 과정을 이수했습니다.",
+    desc: "네트워크 보안과 모의 해킹 과정을 이수하며 시스템에서 취약점을 찾고 분석하는 방법을 배웠습니다.",
   },
 ];
 

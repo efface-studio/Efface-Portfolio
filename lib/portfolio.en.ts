@@ -1,6 +1,7 @@
 // English portfolio content — mirrors lib/portfolio.ts in shape.
 // Both layouts (vertical document / horizontal deck) render from this data.
 
+import { washerArticle as koWasherArticle } from "./portfolio";
 import type {
   CareerItem,
   SkillGroup,
@@ -12,6 +13,8 @@ import type {
   Showcase,
   Highlight,
 } from "./portfolio";
+
+const washerArticle = { ...koWasherArticle, label: "ETNews coverage of Washer" };
 
 export const profile = {
   name: "Jiwan Seo",
@@ -60,7 +63,7 @@ export const career: CareerItem[] = [
   {
     company: "Gwangju Software Meister High School",
     role: "iOS Developer · PM",
-    period: "2023.03 — 2026.02",
+    period: "2023.03 — 2026.01",
   },
 ];
 
@@ -468,7 +471,7 @@ export const activities: Activity[] = [
     name: "USLASH",
     role: "Co-founder · Operator",
     period: "2024.08 — 2025.06",
-    link: "uslash.org",
+    links: ["uslash.org"],
     desc: "A nonprofit organization founded to support future IT talent and entrepreneurs. We hosted and ran the U/CON25 conference (110 attendees · 4.9 satisfaction), the U/THON25 hackathon, and regular FastFive meetups.",
     descLinks: [
       { term: "U/CON25", url: "https://www.uslash.org/projects/ucon25" },
@@ -480,7 +483,7 @@ export const activities: Activity[] = [
     name: "Team Haribo",
     role: "Team Leader",
     period: "2024.01 — In operation",
-    link: "team-haribo.vercel.app",
+    links: ["team-haribo.vercel.app"],
     desc: "Led ‘Team Haribo,’ the team that plans, builds, and operates GOMS, as team leader. Coordinated scheduling and collaboration across a 10-person iOS, Android, Backend, and Design team, driving the service to launch and operation.",
   },
   {
@@ -488,7 +491,7 @@ export const activities: Activity[] = [
     name: "Mindway — Major Club President",
     role: "President · iOS · PM",
     period: "2023.10 — 2025.03",
-    link: "github.com/Team-MindWay",
+    links: ["github.com/Team-MindWay"],
     desc: "Led a major-focused club of 30+ members as president and grew the team by 200%. Ran weekly QA to improve service quality and established an autonomous collaboration culture.",
   },
   {
@@ -496,53 +499,80 @@ export const activities: Activity[] = [
     name: "School Enterprise — Office-of-Education Club",
     role: "iOS Developer",
     period: "2024.06 — 2025.05",
-    link: "github.com/school-of-company",
+    links: ["schoolofcompany.com"],
     desc: "An in-school startup club run on contract for the Gwangju Metropolitan Office of Education. I developed and operated ‘Expo,’ an exhibition pre-registration service, gaining production-level project experience.",
   },
 ];
 
 export const showcases: Showcase[] = [
   {
-    name: "2025 AI Expo",
-    role: "GOMS booth operation & presentation",
-    date: "2025.05",
+    name: "AWS Summit Seoul 2026",
+    role: "Conference attendee",
+    date: "2026.05",
     place: "COEX, Seoul",
-    desc: "As PM and iOS Leader, presented ‘GOMS’ — the largest in-house app project — and improved the service from feedback gathered on site.",
+    desc: "I learned how a harness lets AI agents call tools and act on the results.",
+  },
+  {
+    name: "U/THON25",
+    role: "Hackathon planning",
+    relatedLinks: [
+      { href: "https://www.etnews.com/20250804000234", label: "ETNews coverage of U/THON25" },
+      { href: "https://www.unicornfactory.co.kr/article/2025082016045238899", label: "Unicorn Factory coverage of U/THON25" },
+    ],
+    date: "2025.07",
+    desc: "I planned a 24-hour hackathon where high school students shared responsibility for design, development and product planning to build a prototype. Eighty students took part across 14 teams.",
   },
   {
     name: "DevFest",
-    role: "Washer booth operation",
+    role: "Washer booth operation · Open to all students",
+    relatedLinks: [washerArticle],
     date: "2025.07",
-    place: "On campus",
-    desc: "Built ‘Washer,’ a dormitory washer/dryer management and reservation service powered by Samsung SmartThings, as PM and iOS developer — winning first place among 25 teams at the in-school dev contest.",
+    desc: "I planned Washer and built its iOS app so students could reserve dorm washers and dryers. I demonstrated the booking feature at a schoolwide event, where our team placed first out of 25.",
+  },
+  {
+    name: "2025 AI Expo",
+    role: "GOMS booth operation & presentation",
+    relatedLinks: [
+      { href: "https://www.etnews.com/20250509000120", label: "ETNews · AI Expo preview" },
+      { href: "https://press.kgnews.net/newsRead.php?no=1010697", label: "Gwanggyo News · AI Expo press release" },
+    ],
+    date: "2025.05",
+    place: "COEX, Seoul",
+    desc: "As GOMS product manager and iOS lead, I presented how we replaced the student council’s handwritten dorm sign-out log with QR codes. I used feedback from booth visitors to improve the app.",
+  },
+  {
+    name: "U/CON25",
+    role: "Conference planning & operations",
+    date: "2025.01",
+    desc: "I planned a conference for young people interested in technology and entrepreneurship and ran it on site. About 100 people attended, and attendees gave the event a satisfaction score of 4.9.",
   },
   {
     name: "2024 Softwave",
     role: "Expo booth operation",
+    relatedLinks: [
+      { href: "https://www.inews24.com/view/1791989", label: "iNews24 coverage of the school booth" },
+      { href: "https://www.namdonews.com/news/articleView.html?idxno=801525", label: "Namdo Ilbo coverage of the school booth" },
+    ],
     date: "2024.12",
     place: "COEX, Seoul",
-    desc: "Operated the booth for ‘Expo’, an education-office commissioned project, using visitor feedback to diagnose and improve the service.",
-  },
-  {
-    name: "2023 Softwave",
-    role: "Software festival attendee",
-    date: "2023.12",
-    place: "COEX, Seoul",
-    desc: "Attended Korea’s largest software festival, exploring services from other schools and startups and networking with working developers.",
+    desc: "I presented Expo, the fair registration service I helped build for the Gwangju Metropolitan Office of Education. I used visitors’ feedback about the registration process to improve the service.",
   },
   {
     name: "2023 KWDC",
     role: "Apple conference attendee",
     date: "2023.07",
     place: "COEX, Seoul",
-    desc: "Attended a Korean Apple-developer community conference, taking in Swift and iOS sessions and talks by working developers to keep up with platform trends.",
+    desc: "I attended talks by iOS developers on how they used new Swift features in their apps.",
   },
   {
     name: "Cyber Guardians",
     role: "Completed an information-security education program",
+    relatedLinks: [
+      { href: "https://www.youtube.com/watch?v=sZY-JpjG5HY", label: "YouTube · Cyber Guardians training video" },
+    ],
     date: "2023",
     place: "Korea Internet & Security Agency (KISA)",
-    desc: "Completed an information-security program hosted by the Korea Internet & Security Agency (KISA), spanning fundamentals to network security, vulnerability analysis, and penetration testing.",
+    desc: "I completed training in network security and penetration testing, where I learned how to identify and analyze system vulnerabilities.",
   },
 ];
 

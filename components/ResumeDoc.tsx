@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { getContent, type Lang } from "@/lib/content";
-import { resumeCareer, resumeCopy, resumeSkills } from "@/lib/resume";
+import type { RelatedLink } from "@/lib/portfolio";
+import { militaryServiceLinks, resumeCareer, resumeCopy, resumeSkills } from "@/lib/resume";
 import { projectPages, type ResumeProject } from "@/lib/resume-projects";
 import { DocPage, ResumeHeader, SectionHead, SkillSection } from "./document-parts";
 import { linkifyDesc } from "./refs";
@@ -16,10 +17,11 @@ function RecordSection({ title, children }: { title: string; children: ReactNode
   );
 }
 
-function RecordEntry({ title, date, detail, children }: {
+function RecordEntry({ title, date, detail, relatedLinks = [], children }: {
   title: string;
   date: string;
   detail: ReactNode;
+  relatedLinks?: RelatedLink[];
   children: ReactNode;
 }) {
   return (
@@ -32,12 +34,19 @@ function RecordEntry({ title, date, detail, children }: {
         <span className="shrink-0 text-[14px] tabular-nums text-[#545454]">{date}</span>
       </div>
       <p className="mt-0.5 text-[#454545]">{children}</p>
+      {relatedLinks.length > 0 && (
+        <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[14px]">
+          {relatedLinks.map(({ href, label }) => (
+            <li key={href}><RecordLink href={href}>{label}</RecordLink></li>
+          ))}
+        </ul>
+      )}
     </li>
   );
 }
 
 function RecordLink({ href, children }: { href: string; children: ReactNode }) {
-  return <a href={href} className="underline underline-offset-2">{children} ↗</a>;
+  return <a href={href} className="text-resume-link underline underline-offset-2">{children} ↗</a>;
 }
 
 function ProjectDetails({ project, lang, edition }: {
@@ -64,7 +73,7 @@ function ProjectDetails({ project, lang, edition }: {
             key={url}
             href={url}
             aria-label={`${item.name} · ${t.links[kind]}`}
-            className="whitespace-nowrap text-[#0066cc] underline underline-offset-2"
+            className="whitespace-nowrap text-resume-link underline underline-offset-2"
           >
             {t.links[kind]} ↗
           </a>
@@ -80,7 +89,7 @@ function ProjectDetails({ project, lang, edition }: {
                 key={`${repository}#${number}`}
                 href={`https://github.com/${repository}/pull/${number}`}
                 aria-label={`${item.name} · ${repository} PR #${number}`}
-                className="ml-1 whitespace-nowrap text-[13px] text-[#0066cc] underline underline-offset-2"
+                className="ml-1 whitespace-nowrap text-[13px] text-resume-link underline underline-offset-2"
               >
                 PR #{number}
               </a>
@@ -138,13 +147,14 @@ function ProjectList({ lang, projects, pageNumber }: {
 export default function ResumeDoc({ lang }: { lang: Lang }) {
   const c = getContent(lang);
   const t = resumeCopy[lang];
+  const pageProps = { c, total: PAGE_COUNT, className: "resume-sheet", footer: t.footer };
 
   return (
     <article lang={lang} aria-label={t.label} className="print-stack flex flex-col items-center gap-10">
-      <DocPage className="resume-sheet" n={1} total={PAGE_COUNT} c={c}>
+      <DocPage {...pageProps} n={1}>
         <div className="resume-profile [--accent:#0066cc] [--accent-soft:#0066cc0d]">
           <ResumeHeader c={c} role={t.role} summary={t.summary} birthLabel={t.birthLabel} />
-          <section id="career" className="mt-4">
+          <section id="career" className="mt-[26px]">
             <SectionHead title={c.ui.careerTitle} label="Career" />
             <ul className="space-y-3">
               {resumeCareer.map((entry) => {
@@ -153,10 +163,13 @@ export default function ResumeDoc({ lang }: { lang: Lang }) {
                   <li key={entry.domain} className="grid grid-cols-[8rem_minmax(0,1fr)] items-baseline gap-x-4">
                     <span className="text-[13px] tabular-nums text-muted">{period}</span>
                     <div>
-                      <h3 className="text-[15px] font-semibold">{name}</h3>
+                      <h3 className="text-[15px] font-semibold">
+                        {lang === "ko" && entry.ko.mark && <span className="resume-company-mark">{entry.ko.mark}</span>}
+                        {name}
+                      </h3>
                       <div className="mt-0.5 flex items-baseline justify-between gap-x-4">
                         <p className="text-[14px] text-muted">{role}</p>
-                        <a href={`https://${entry.domain}/`} className="text-[14px] text-muted underline decoration-fg/30 underline-offset-4 hover:text-fg focus-visible:text-fg">
+                        <a href={`https://${entry.domain}/`} className="text-[14px] text-resume-link underline underline-offset-4">
                           {entry.domain}
                         </a>
                       </div>
@@ -171,15 +184,15 @@ export default function ResumeDoc({ lang }: { lang: Lang }) {
       </DocPage>
 
       {projectPages.map((projects, index) => (
-        <DocPage key={projects[0].en.name} className="resume-sheet" n={index + 2} total={PAGE_COUNT} c={c}>
+        <DocPage key={projects[0].en.name} {...pageProps} n={index + 2}>
           <ProjectList lang={lang} projects={projects} pageNumber={index + 1} />
         </DocPage>
       ))}
 
-      <DocPage className="resume-sheet" n={PAGE_COUNT - 1} total={PAGE_COUNT} c={c}>
+      <DocPage {...pageProps} n={PAGE_COUNT - 1}>
         <RecordSection title={c.ui.awardsTitle}>
           {c.awards.map((award) => (
-            <RecordEntry key={award.title} title={award.title} date={award.date} detail={award.rank}>
+            <RecordEntry key={award.title} title={award.title} date={award.date} detail={award.rank} relatedLinks={award.relatedLinks}>
               {award.project && <strong className="font-semibold">{award.project} — </strong>}
               {award.desc}
             </RecordEntry>
@@ -195,7 +208,9 @@ export default function ResumeDoc({ lang }: { lang: Lang }) {
             <RecordEntry key={activity.name} title={activity.name} date={activity.period} detail={
               <>
                 {activity.group} · {activity.role}
-                {activity.link && <> · <RecordLink href={`https://${activity.link}`}>{activity.link}</RecordLink></>}
+                {activity.links.map((link) => (
+                  <span key={link}> · <RecordLink href={`https://${link}`}>{link}</RecordLink></span>
+                ))}
               </>
             }>
               {linkifyDesc(activity.desc, activity.descLinks)}
@@ -204,16 +219,24 @@ export default function ResumeDoc({ lang }: { lang: Lang }) {
         </RecordSection>
       </DocPage>
 
-      <DocPage className="resume-sheet" n={PAGE_COUNT} total={PAGE_COUNT} c={c}>
+      <DocPage {...pageProps} n={PAGE_COUNT}>
         <RecordSection title={c.ui.exhibitionsTitle}>
           {c.showcases.map((event) => (
-            <RecordEntry key={event.name} title={event.name} date={event.date}
+            <RecordEntry key={event.name} title={event.name} date={event.date} relatedLinks={event.relatedLinks}
               detail={<>{event.role}{event.place && ` · ${event.place}`}</>}>
               {event.desc}
             </RecordEntry>
           ))}
         </RecordSection>
-        <p id="military-service" className="mt-auto text-[14px] font-semibold text-[#0066cc]">{c.profile.note}</p>
+        <div id="military-service" className="mt-auto text-[14px]">
+          <p className="font-semibold text-[#0066cc]">{c.profile.note}</p>
+          <p className="mt-1 break-keep text-[#454545]">{t.militaryServiceDetail}</p>
+          <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-muted">
+            {militaryServiceLinks.map((link) => (
+              <li key={link.href}><RecordLink href={link.href}>{link[lang]}</RecordLink></li>
+            ))}
+          </ul>
+        </div>
       </DocPage>
     </article>
   );

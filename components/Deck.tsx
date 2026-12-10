@@ -538,16 +538,17 @@ function ActivitySlide({ c }: { c: Content }) {
                     <span className="ml-2 text-[9px] font-normal text-dim">
                       {act.role}
                     </span>
-                    {act.link ? (
+                    {act.links.map((link) => (
                       <a
-                        href={`https://${act.link}`}
+                        key={link}
+                        href={`https://${link}`}
                         target="_blank"
                         rel="noreferrer"
                         className="ml-2 text-[9px] font-bold text-accent"
                       >
-                        {act.link} ↗
+                        {link} ↗
                       </a>
-                    ) : null}
+                    ))}
                   </h3>
                   <p className="mt-1 text-[10px] leading-[1.6] text-muted">
                     {linkifyDesc(act.desc, act.descLinks)}

@@ -107,7 +107,7 @@ export const ui: Record<Lang, UiStrings> = {
       "운영 중인 iOS 앱에서 마주친 성능·인증·예외 처리 문제를 직접 진단하고 리팩토링한 기록입니다.",
     strengthTag: "강점",
     weaknessTag: "보완점",
-    studioBadge: "운영 스튜디오",
+    studioBadge: "기업 운영 · Founder",
     studioMeta: "2026 — 운영 중",
     closingLine:
       "기획부터 개발·배포까지, 팀과 협업해 문제를 해결하는 모습을 보여드리겠습니다.",
@@ -168,7 +168,7 @@ export const ui: Record<Lang, UiStrings> = {
       "A record of the performance, authentication, and exception-handling issues I diagnosed and refactored myself in a live iOS app.",
     strengthTag: "Strength",
     weaknessTag: "Growth Area",
-    studioBadge: "Studio",
+    studioBadge: "Business Operations · Founder",
     studioMeta: "2026 — Ongoing",
     closingLine:
       "From planning to development and release, I’ll show you how I solve problems by collaborating with a team.",

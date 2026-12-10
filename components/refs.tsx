@@ -63,7 +63,7 @@ export function linkifyDesc(
         href={url}
         target="_blank"
         rel="noreferrer"
-        className="font-semibold text-accent"
+        className="font-[450] text-black"
       >
         {part}
       </a>

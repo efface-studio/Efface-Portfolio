@@ -37,6 +37,7 @@
   --color-line-2: var(--line-2);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-resume-link: #28578a;
 
   --font-sans: "Pretendard Variable", var(--font-geist-sans), system-ui,
     sans-serif;
@@ -78,6 +79,11 @@ body {
 
 .resume-sheet {
   padding-inline: 13mm;
+}
+
+.resume-company-mark {
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", sans-serif;
+  font-weight: 700;
 }
 
 .slide {

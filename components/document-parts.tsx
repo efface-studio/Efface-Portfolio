@@ -7,6 +7,7 @@ export function DocPage({
   n,
   total,
   c,
+  footer = c.profile.footer,
   children,
   className = "",
 }: {
@@ -14,13 +15,14 @@ export function DocPage({
   n: number;
   total: number;
   c: Content;
+  footer?: string;
   children: ReactNode;
 }) {
   return (
     <div className={`doc-page page-doc flex flex-col text-fg ${className}`}>
       <div className="flex min-h-0 flex-1 flex-col">{children}</div>
       <div className="mt-6 flex items-center justify-between border-t border-line pt-2.5 text-[8.5px] tracking-wide text-dim">
-        <span>{c.profile.footer}</span>
+        <span>{footer}</span>
         <span>
           {String(n).padStart(2, "0")} &nbsp;/&nbsp; {String(total).padStart(2, "0")}
         </span>
@@ -53,9 +55,9 @@ export function Entry({ meta, children }: { meta: string; children: ReactNode })
   );
 }
 
-function ProfilePortrait({ name, className = "" }: { name: string; className?: string }) {
+function ProfilePortrait({ name, className }: { name: string; className: string }) {
   const src = profilePhoto();
-  const frame = `h-[52mm] w-[40mm] shrink-0 rounded-lg ${className}`;
+  const frame = `rounded-lg ${className}`;
   return src ? (
     <img src={src} alt={name} className={`${frame} object-cover`} />
   ) : (
@@ -110,15 +112,17 @@ export function ResumeHeader({ c, role, summary, birthLabel }: {
 }) {
   return (
     <header>
-      <div className="flex items-start justify-between gap-6">
-        <div className="min-w-0 flex-1 pt-1">
-          <h1 className="text-[36px] font-bold leading-tight tracking-tight">{c.profile.name}</h1>
+      <div className="grid grid-cols-[minmax(0,1fr)_40mm] gap-6">
+        <div>
+          <h1 className="text-[36px] font-bold leading-tight tracking-tight [text-box:trim-start_cap_alphabetic]">{c.profile.name}</h1>
           <p lang="en" className="mt-2 text-[17px] text-muted">{role}</p>
-          <p className="mt-3 break-keep text-[15px] leading-[1.7] text-[#333]">{summary}</p>
+          <p className="mt-3 break-keep text-[15px] leading-[1.7] text-[#333] [text-box:trim-end_cap_alphabetic]">{summary}</p>
         </div>
-        <ProfilePortrait name={c.profile.name} />
+        <div className="relative">
+          <ProfilePortrait name={c.profile.name} className="absolute inset-0 size-full" />
+        </div>
       </div>
-      <ProfileContacts c={c} birthLabel={birthLabel} className="mt-3 grid grid-cols-3 gap-x-4 gap-y-1 border-t border-fg/20 pt-2" />
+      <ProfileContacts c={c} birthLabel={birthLabel} className="mt-[17px] grid grid-cols-3 gap-x-4 gap-y-1 border-t border-fg/20 pt-2 [&_a]:text-resume-link" />
     </header>
   );
 }
@@ -165,7 +169,7 @@ export function ProfileHeader({
             {summary}
           </p>
         </div>
-        <ProfilePortrait name={profile.name} className="-mt-4" />
+        <ProfilePortrait name={profile.name} className="-mt-4 h-[52mm] w-[40mm] shrink-0" />
       </div>
 
       <ProfileContacts c={c} className="mt-3 grid grid-cols-3 gap-x-6 gap-y-1 border-t border-fg/20 pt-2" />
@@ -175,9 +179,9 @@ export function ProfileHeader({
 
 export function SkillSection({ title, skills }: { title: string; skills: Content["skillGroups"] }) {
   return (
-    <section className="mt-4">
+    <section className="mt-4 in-[.resume-profile]:mt-[21px]">
       <SectionHead title={title} label="Stack" />
-      <div className="space-y-2">
+      <div className="space-y-2 in-[.resume-profile]:space-y-[3px]">
         {skills.map((g) => (
           <Entry key={g.label} meta={g.label}>
             <p className="text-[10.5px] in-[.resume-profile]:text-[14px] leading-[1.7]">

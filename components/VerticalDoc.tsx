@@ -539,16 +539,17 @@ function AboutVenturePage({ c, lang }: { c: Content; lang: Lang }) {
                   {act.group}
                 </span>
                 <span className="text-[9px] text-dim">{act.role}</span>
-                {act.link ? (
+                {act.links.map((link) => (
                   <a
-                    href={`https://${act.link}`}
+                    key={link}
+                    href={`https://${link}`}
                     target="_blank"
                     rel="noreferrer"
                     className="text-[9px] font-bold text-accent"
                   >
-                    {act.link} ↗
+                    {link} ↗
                   </a>
-                ) : null}
+                ))}
               </div>
               <p className={`mt-1 ${body} leading-[1.45] text-muted`}>
                 {linkifyDesc(act.desc, act.descLinks)}
@@ -560,22 +561,23 @@ function AboutVenturePage({ c, lang }: { c: Content; lang: Lang }) {
 
       <section className="mt-3">
         <SectionHead title={ui.exhibitionsTitle} label="Exhibitions" />
-        <div className="space-y-1">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-1.5">
           {showcases.map((s) => (
-            <Entry key={s.name} meta={s.date}>
+            <div key={s.name}>
               <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
                 <h4 className="text-[11px] font-bold">{s.name}</h4>
                 <span className="text-[9px] text-muted">{s.role}</span>
                 {s.place ? (
                   <span className="text-[8.5px] text-dim">· {s.place}</span>
                 ) : null}
+                <span className="ml-auto text-[8.5px] font-semibold text-dim">{s.date}</span>
               </div>
               {s.desc ? (
                 <p className={`mt-0.5 ${body} leading-[1.4] text-muted`}>
                   {s.desc}
                 </p>
               ) : null}
-            </Entry>
+            </div>
           ))}
         </div>
       </section>
