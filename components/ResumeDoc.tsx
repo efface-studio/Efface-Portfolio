@@ -209,7 +209,9 @@ export default function ResumeDoc({ lang }: { lang: Lang }) {
               <>
                 {activity.group} · {activity.role}
                 {activity.links.map((link) => (
-                  <span key={link}> · <RecordLink href={`https://${link}`}>{link}</RecordLink></span>
+                  <span key={link}> · <RecordLink href={`https://${link}`}>
+                    {link.startsWith("github.com/") ? link.slice("github.com/".length).toLowerCase() : link}
+                  </RecordLink></span>
                 ))}
               </>
             }>

@@ -488,7 +488,7 @@ export const activities: Activity[] = [
   },
   {
     group: "Club",
-    name: "Mindway — Major Club President",
+    name: "Mindway — Club President",
     role: "President · iOS · PM",
     period: "2023.10 — 2025.03",
     links: ["github.com/Team-MindWay"],
