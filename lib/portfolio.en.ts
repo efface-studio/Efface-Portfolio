@@ -487,6 +487,14 @@ export const activities: Activity[] = [
     desc: "Led ‘Team Haribo,’ the team that plans, builds, and operates GOMS, as team leader. Coordinated scheduling and collaboration across a 10-person iOS, Android, Backend, and Design team, driving the service to launch and operation.",
   },
   {
+    group: "Project",
+    name: "Washer",
+    role: "Team Leader",
+    period: "2025",
+    links: [],
+    desc: "I planned a booking service for dorm washers and dryers and built its iOS app using Samsung SmartThings.",
+  },
+  {
     group: "Club",
     name: "Mindway — Club President",
     role: "President · iOS · PM",

@@ -552,6 +552,14 @@ export const activities: Activity[] = [
     desc: "GOMS를 기획·개발·운영하는 개발팀 ‘Team Haribo’를 팀 리더로 이끌었습니다. iOS·Android·Backend·Design 10인 규모 팀의 일정과 협업을 조율하며 서비스 출시와 운영을 주도했습니다.",
   },
   {
+    group: "프로젝트",
+    name: "Washer",
+    role: "팀 리더",
+    period: "2025",
+    links: [],
+    desc: "기숙사 세탁기와 건조기를 예약하는 서비스를 기획하고, 삼성 SmartThings를 활용해 iOS 앱을 개발했습니다.",
+  },
+  {
     group: "동아리",
     name: "Mindway — 전공 동아리 부장",
     role: "부장 · iOS · PM",
