@@ -440,7 +440,7 @@ export const awards: Award[] = [
     rank: "Grand Prize · 1st of 25 teams",
     date: "2025.07",
     project: "Washer",
-    desc: "Dormitory washer/dryer reservation service on Samsung SmartThings; led PM and iOS.",
+    desc: "I served as PM and helped develop this SmartThings dorm laundry booking service.",
   },
   {
     title: "SK Planet 29th STAC App Jam",
@@ -492,7 +492,7 @@ export const activities: Activity[] = [
     role: "Team Leader",
     period: "2025",
     links: ["github.com/team-washer"],
-    desc: "I planned a booking service for dorm washers and dryers and built its iOS app using Samsung SmartThings.",
+    desc: "As PM, I helped develop Washer, a Samsung SmartThings service for booking dorm laundry.",
   },
   {
     group: "Club",
@@ -535,7 +535,7 @@ export const showcases: Showcase[] = [
     role: "Washer booth operation · Open to all students",
     relatedLinks: [washerArticle],
     date: "2025.07",
-    desc: "I planned Washer and built its iOS app so students could reserve dorm washers and dryers. I demonstrated the booking feature at a schoolwide event, where our team placed first out of 25.",
+    desc: "I managed the Washer project and contributed to development. I demonstrated how to book dorm washers and dryers at a schoolwide event, where our team placed first out of 25.",
   },
   {
     name: "2025 AI Expo",
@@ -589,7 +589,7 @@ export const studio = {
   url: "efface.dev",
   fullUrl: "https://efface.dev",
   tagline: "Erase the complexity, keep only the effect.",
-  desc: "I run a web-agency studio that owns the whole process in one place — planning, design, development, and deployment. Our principle is to finish with solid code and a clean handover.",
+  desc: "I completed at least 20 projects for institutions, SMEs, and individuals, using AI to plan, design, build, and deploy each one myself.",
   services: ["Landing pages", "Corporate & brand sites", "E-commerce", "Internal tools & web apps"],
   stack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
 };
