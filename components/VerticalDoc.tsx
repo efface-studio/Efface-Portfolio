@@ -508,7 +508,7 @@ function AboutVenturePage({ c, lang }: { c: Content; lang: Lang }) {
 
       <section className="mt-3">
         <SectionHead title={ui.ventureTitle} label="Leadership" />
-        <div className="space-y-2">
+        <div className={lang === "en" ? "space-y-1 [&_p]:mt-0.5" : "space-y-2"}>
           <Entry meta={ui.studioMeta}>
             <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
               <h4 className="text-[12px] font-extrabold tracking-tight">

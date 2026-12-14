@@ -495,7 +495,7 @@ export const awards: Award[] = [
     rank: "최우수상 · 25개 팀 중 1위",
     date: "2025.07",
     project: "Washer",
-    desc: "삼성 SmartThings를 활용한 기숙사 세탁기·건조기 관리·예약 서비스. PM과 iOS 개발을 담당했습니다.",
+    desc: "삼성 SmartThings 기반의 기숙사 세탁기·건조기 관리·예약 서비스에서 PM을 맡고 개발에도 참여했습니다.",
   },
   {
     title: "SK플래닛 제29회 STAC 앱잼",
@@ -552,6 +552,14 @@ export const activities: Activity[] = [
     desc: "GOMS를 기획·개발·운영하는 개발팀 ‘Team Haribo’를 팀 리더로 이끌었습니다. iOS·Android·Backend·Design 10인 규모 팀의 일정과 협업을 조율하며 서비스 출시와 운영을 주도했습니다.",
   },
   {
+    group: "프로젝트",
+    name: "Team Washer",
+    role: "팀 리더",
+    period: "2025",
+    links: ["github.com/team-washer"],
+    desc: "워셔 프로젝트에서 PM을 맡고 개발에도 참여했습니다. 팀은 삼성 SmartThings를 활용해 기숙사 세탁기와 건조기를 예약하는 서비스를 만들었습니다.",
+  },
+  {
     group: "동아리",
     name: "Mindway — 전공 동아리 부장",
     role: "부장 · iOS · PM",
@@ -601,7 +609,7 @@ export const showcases: Showcase[] = [
     role: "Washer 부스 운영 · 전교생 대상",
     relatedLinks: [washerArticle],
     date: "2025.07",
-    desc: "기숙사 세탁기와 건조기를 앱에서 예약할 수 있도록 Washer를 기획하고 iOS 앱을 개발했습니다. 전교생을 대상으로 예약 기능을 시연했고, 팀은 교내 개발대회에서 25개 팀 중 1위를 차지했습니다.",
+    desc: "Washer에서 PM을 맡고 개발에도 참여했습니다. 전교생을 대상으로 기숙사 세탁기·건조기 예약 기능을 시연했고, 팀은 교내 개발대회에서 25개 팀 중 1위를 차지했습니다.",
   },
   {
     name: "2025 AI Expo",
@@ -655,7 +663,7 @@ export const studio = {
   url: "efface.dev",
   fullUrl: "https://efface.dev",
   tagline: "복잡함은 지우고, 효과만 남깁니다.",
-  desc: "기획·디자인·개발·배포까지 한 곳에서 책임지는 웹 외주 제작 스튜디오를 직접 운영하고 있습니다. 견고한 코드와 깔끔한 인수인계로 마무리하는 것을 원칙으로 합니다.",
+  desc: "기관, 중소기업, 개인의 의뢰를 받아 총 20건 이상의 프로젝트를 완료했습니다. AI를 활용해 기획부터 디자인, 개발, 배포까지 전 과정을 혼자 진행했습니다.",
   services: ["랜딩 페이지", "기업·브랜드 사이트", "쇼핑몰·커머스", "사내 관리툴·웹앱"],
   stack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
 };
