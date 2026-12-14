@@ -3,8 +3,8 @@ import type { SkillGroup } from "./portfolio";
 export const resumeCareer = [
   {
     domain: "efface.dev",
-    ko: { mark: "㈜", name: "efface", role: "Founder · CTO", period: "2026 — 운영 중" },
-    en: { name: "efface Inc.", role: "Founder · CTO", period: "2026 — Present" },
+    ko: { name: "efface", role: "Founder · CTO", period: "2026 — 운영 중" },
+    en: { name: "efface", role: "Founder · CTO", period: "2026 — Present" },
   },
   {
     domain: "hi-vits.com",

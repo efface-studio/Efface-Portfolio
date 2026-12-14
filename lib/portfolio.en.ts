@@ -15,13 +15,12 @@ import type {
 } from "./portfolio";
 
 const washerArticle = { ...koWasherArticle, label: "ETNews coverage of Washer" };
-const studioName = "efface Inc.";
 
 export const profile = {
   name: "Jiwan Seo",
   nameEn: "서지완",
   role: "iOS · Frontend Developer & PM",
-  footer: `Jiwan SEO — ${studioName} Founder / Engineer`,
+  footer: "Jiwan SEO — efface Founder / Engineer",
   birth: "2007.08.02",
   headline: "When I find friction, I turn it into a service.",
   summary:
@@ -40,7 +39,7 @@ export const profile = {
 
 export const career: CareerItem[] = [
   {
-    company: studioName,
+    company: "efface",
     role: "Founder · Planning · Design · Development",
     period: "2026 — Present",
     badge: "Ongoing",
@@ -578,7 +577,7 @@ export const showcases: Showcase[] = [
 ];
 
 export const studio = {
-  name: studioName,
+  name: "efface",
   url: "efface.dev",
   fullUrl: "https://efface.dev",
   tagline: "Erase the complexity, keep only the effect.",
