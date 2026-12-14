@@ -401,7 +401,7 @@ function HwasoSlide({ n, total, c }: SlideProps) {
           <h3 className="text-[26px] font-extrabold leading-none tracking-[-0.03em]">
             {en ? "Hwaso" : "화소(畫所)"}
           </h3>
-          <p className="mt-1.5 text-[11px] text-muted">efface · Web / iOS / Android</p>
+          <p className="mt-1.5 text-[11px] text-muted">{c.studio.name} · Web / iOS / Android</p>
           <p className="mt-5 text-[13px] leading-[1.75] text-muted">
             {en
               ? "A marketplace for art and antiques with live auctions. The Next.js web app, Expo mobile app, and NestJS API share a monorepo."
@@ -440,7 +440,7 @@ function StudioSlides({ n, total, c }: SlideProps) {
   const en = c.lang === "en";
   return (
     <>
-      <Slide n={n} total={total} label="efface" title={en ? "Selected Products" : "efface 주요 제품"} c={c}>
+      <Slide n={n} total={total} label={c.studio.name} title={en ? "Selected Products" : `${c.studio.name} 주요 제품`} c={c}>
         <div className="grid flex-1 grid-cols-3 gap-8">
           {studioWork.slice(0, 3).map((work) => (
             <article key={work.id} className="flex min-w-0 flex-col">
@@ -458,7 +458,7 @@ function StudioSlides({ n, total, c }: SlideProps) {
           ))}
         </div>
       </Slide>
-      <Slide n={n + 1} total={total} label="efface" title={en ? "Web Projects & Design System" : "웹 프로젝트와 디자인 시스템"} c={c}>
+      <Slide n={n + 1} total={total} label={c.studio.name} title={en ? "Web Projects & Design System" : "웹 프로젝트와 디자인 시스템"} c={c}>
         <div className="divide-y divide-line">
           {studioWork.slice(3).map((work) => (
             <div key={work.id} className="grid min-h-[78px] grid-cols-[40mm_66mm_1fr] items-center gap-4 py-2">
@@ -549,7 +549,7 @@ export default function PortfolioDeck({ lang }: { lang: Lang }) {
           { name: hinest.name, tagline: hinest.tagline, detail: `${hinest.role} · ${hinest.period}`, first: hinestStart },
           { name: goms.name, tagline: goms.tagline, detail: `${goms.role} · ${goms.period}`, first: gomsStart },
           { name: lang === "en" ? "Hwaso" : "화소(畫所)", tagline: lang === "en" ? "Art marketplace and live auctions" : "미술품 거래와 실시간 경매", first: hwasoStart },
-          { name: "efface", tagline: lang === "en" ? "Products and client projects" : "제품 및 협업 프로젝트", first: studioStart },
+          { name: c.studio.name, tagline: lang === "en" ? "Products and client projects" : "제품 및 협업 프로젝트", first: studioStart },
         ]}
       />
 

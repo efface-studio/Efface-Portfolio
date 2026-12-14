@@ -1,11 +1,13 @@
 // 서지완 포트폴리오 콘텐츠 — 이력서 PDF · Notion 포트폴리오 · efface.dev 기반.
 // 세로(문서형)·가로(덱형) 두 레이아웃이 모두 이 데이터를 사용한다.
 
+const studioName = "(주) efface";
+
 export const profile = {
   name: "서지완",
   nameEn: "Jiwan Seo",
   role: "iOS · Frontend Developer & PM",
-  footer: "서지완 (Jiwan SEO) — efface Founder / Engineer",
+  footer: `서지완 (Jiwan SEO) — ${studioName} Founder / Engineer`,
   birth: "2007.08.02",
   headline: "불편함을 발견하면, 서비스로 만듭니다.",
   summary:
@@ -31,7 +33,7 @@ export type CareerItem = {
 
 export const career: CareerItem[] = [
   {
-    company: "efface",
+    company: studioName,
     role: "대표 · 기획 · 디자인 · 개발",
     period: "2026 — 운영 중",
     badge: "운영 중",
@@ -651,7 +653,7 @@ export const showcases: Showcase[] = [
 ];
 
 export const studio = {
-  name: "efface",
+  name: studioName,
   url: "efface.dev",
   fullUrl: "https://efface.dev",
   tagline: "복잡함은 지우고, 효과만 남깁니다.",
