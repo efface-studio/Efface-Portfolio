@@ -488,10 +488,10 @@ export const activities: Activity[] = [
   },
   {
     group: "Project",
-    name: "Washer",
+    name: "Team Washer",
     role: "Team Leader",
     period: "2025",
-    links: [],
+    links: ["github.com/team-washer"],
     desc: "I planned a booking service for dorm washers and dryers and built its iOS app using Samsung SmartThings.",
   },
   {

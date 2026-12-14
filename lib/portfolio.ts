@@ -553,10 +553,10 @@ export const activities: Activity[] = [
   },
   {
     group: "프로젝트",
-    name: "Washer",
+    name: "Team Washer",
     role: "팀 리더",
     period: "2025",
-    links: [],
+    links: ["github.com/team-washer"],
     desc: "기숙사 세탁기와 건조기를 예약하는 서비스를 기획하고, 삼성 SmartThings를 활용해 iOS 앱을 개발했습니다.",
   },
   {
